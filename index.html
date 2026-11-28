@@ -2076,6 +2076,151 @@ html, body { touch-action: pan-y; -webkit-text-size-adjust: 100%; text-size-adju
 #main, #view-hoy, .app-header { overflow-x: clip; }
 button, a, input, select, textarea, [data-act] { touch-action: manipulation; }
 .lad-amt { font-size: 11px !important; white-space: nowrap; }
+  /* ---------- v10 · Modo Rescate ---------- */
+  .rs-card { border-color: rgba(var(--ac-rgb), .45); box-shadow: inset 3px 0 0 rgba(var(--ac-rgb), .9), 0 22px 50px -30px rgba(var(--ac-rgb), .75); padding-left: 18px; }
+  .rs-ico { width: 40px; height: 40px; flex: none; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(135deg, var(--ac-1), var(--ac-2)); color: var(--ac-on); font-size: 17px; }
+  .rs-eb { color: var(--ac); display: flex; align-items: center; gap: 6px; }
+  .rs-pct { font-family: var(--font-display); font-weight: 800; font-size: 22px; color: var(--ac); flex: none; }
+  .rs-obj { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 16px; background: rgba(10, 10, 12, .4); border: 1px solid var(--line); }
+  .rs-obj.done { opacity: .62; }
+  .rs-obj.done .rs-oi { background: rgba(52, 211, 153, .18); color: var(--mint); }
+  .rs-oi { width: 30px; height: 30px; flex: none; border-radius: 10px; display: grid; place-items: center; background: rgba(var(--ac-rgb), .14); color: var(--ac); font-size: 13px; }
+  .rs-btn { flex: none; min-height: 34px; padding: 0 12px; border-radius: 12px; font-size: 12.5px; font-weight: 700; border: 1px solid rgba(var(--ac-rgb), .45); color: var(--ac); background: rgba(var(--ac-rgb), .08); white-space: nowrap; }
+  .rs-btn.on { background: linear-gradient(135deg, var(--ac-1), var(--ac-2)); color: var(--ac-on); border-color: transparent; }
+  .rs-btn.off { display: inline-flex; align-items: center; border-color: var(--line); color: var(--dim); background: none; }
+  .rs-mini { border-color: rgba(var(--ac-rgb), .35); }
+  .rs-reason { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--fg); padding: 8px 10px; border-radius: 12px; background: rgba(10, 10, 12, .45); border: 1px solid var(--line); }
+  .rs-reason i { margin-top: 2px; width: 14px; text-align: center; color: var(--muted); }
+  .rs-reason.rs-s3 { border-color: rgba(251, 113, 133, .45); } .rs-reason.rs-s3 i { color: var(--rose); }
+  .rs-reason.rs-s2 { border-color: rgba(251, 191, 36, .4); } .rs-reason.rs-s2 i { color: var(--amber); }
+  .rs-goalbox { padding: 12px; border-radius: 16px; border: 1px solid rgba(var(--ac-rgb), .4); background: rgba(var(--ac-rgb), .07); }
+  .rs-objlist { margin-top: 8px; display: grid; gap: 5px; font-size: 12.5px; color: var(--fg); }
+  .rs-objlist li { display: flex; gap: 8px; align-items: flex-start; }
+  .rs-objlist i { color: var(--ac); margin-top: 3px; width: 13px; text-align: center; font-size: 11px; }
+  .rs-note { color: var(--ac); }
+  /* ---------- v10 · Tema de diciembre: brasas que suben despacio (original) ---------- */
+  html[data-mtheme="brasa"] #aurora {
+    background:
+      radial-gradient(40rem 18rem at 50% 112%, rgba(220, 38, 38, .16), transparent 70%),
+      radial-gradient(46rem 20rem at 50% -14%, rgba(127, 29, 29, .22), transparent 65%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  }
+  html[data-mtheme="brasa"] #aurora::after {
+    content: ""; position: absolute; inset: 0; opacity: .55;
+    background-image:
+      radial-gradient(1.6px 1.6px at 12% 88%, rgba(252, 165, 165, .9), transparent 60%),
+      radial-gradient(1.2px 1.2px at 28% 76%, rgba(248, 113, 113, .8), transparent 60%),
+      radial-gradient(1.8px 1.8px at 47% 93%, rgba(254, 202, 202, .8), transparent 60%),
+      radial-gradient(1.3px 1.3px at 66% 81%, rgba(248, 113, 113, .85), transparent 60%),
+      radial-gradient(1.5px 1.5px at 84% 90%, rgba(252, 165, 165, .8), transparent 60%),
+      radial-gradient(1.1px 1.1px at 93% 70%, rgba(248, 113, 113, .7), transparent 60%);
+    background-size: 100% 100%;
+    animation: rsEmbers 14s linear infinite;
+  }
+  @keyframes rsEmbers { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .55; } 85% { opacity: .4; } 100% { transform: translateY(-45vh); opacity: 0; } }
+  html[data-motion="off"][data-mtheme="brasa"] #aurora::after { animation: none; opacity: .3; }
+  /* ---------- v10.1 · Crecer ---------- */
+  .st-card { border-color: rgba(var(--ac-rgb), .3); }
+  .st-ico { width: 40px; height: 40px; flex: none; border-radius: 14px; display: grid; place-items: center; background: rgba(var(--ac-rgb), .14); color: var(--ac); font-size: 16px; }
+  .st-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .st-stats div { padding: 8px 6px; border-radius: 14px; background: rgba(10, 10, 12, .4); border: 1px solid var(--line); text-align: center; }
+  .st-stats b { display: block; font-family: var(--font-display); font-size: 20px; color: #fff; line-height: 1.1; }
+  .st-stats span { font-size: 11px; color: var(--muted); }
+  .st-pts { display: grid; gap: 9px; font-size: 14.5px; line-height: 1.5; color: var(--fg); }
+  .st-pts li { padding-left: 16px; position: relative; }
+  .st-pts li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 99px; background: var(--ac); }
+  .st-pts b, .st-box b { color: #fff; }
+  .st-box { padding: 12px; border-radius: 16px; border: 1px solid var(--line); background: rgba(10, 10, 12, .4); color: var(--fg); }
+  .st-hoy { border-color: rgba(var(--ac-rgb), .45); background: rgba(var(--ac-rgb), .08); }
+  .st-hoy .eyebrow { color: var(--ac); }
+  .st-q { padding: 12px; border-radius: 16px; border: 1px solid var(--line); background: rgba(10, 10, 12, .35); }
+  .st-opt { text-align: left; min-height: 42px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); color: var(--fg); font-size: 14px; background: rgba(255, 255, 255, .03); }
+  .st-opt[aria-pressed="true"] { border-color: rgba(var(--ac-rgb), .7); background: rgba(var(--ac-rgb), .16); color: #fff; font-weight: 600; }
+  .st-fb { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--fg); padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); }
+  .st-fb.ok i { color: var(--mint); margin-top: 3px; } .st-fb.bad { border-color: rgba(251, 113, 133, .4); } .st-fb.bad i { color: var(--rose); margin-top: 3px; }
+  .st-win { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: linear-gradient(135deg, rgba(var(--ac-rgb), .22), rgba(var(--ac-rgb), .06)); border: 1px solid rgba(var(--ac-rgb), .45); font-size: 13.5px; color: var(--fg); }
+  .st-win .num { font-family: var(--font-display); font-weight: 800; font-size: 30px; color: var(--ac); line-height: 1; }
+  .st-badge { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 14px; background: rgba(251, 191, 36, .12); border: 1px solid rgba(251, 191, 36, .45); color: #fde68a; font-weight: 700; font-size: 13.5px; }
+  .st-fb.ok svg { color: var(--mint); } .st-fb.bad svg { color: var(--rose); } .st-fb svg { margin-top: 3px; flex: none; }
+  .rs-reason svg { margin-top: 2px; flex: none; color: var(--muted); } .rs-reason.rs-s3 svg { color: var(--rose); } .rs-reason.rs-s2 svg { color: var(--amber); }
+  .rs-objlist svg { color: var(--ac); margin-top: 3px; flex: none; font-size: 11px; }
+  /* =========================================================
+     v11 · diseño más limpio, con vida
+     ========================================================= */
+  body.v11 .card { border-radius: 24px; }
+  body.v11 #view-hoy.space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 14px; }
+  /* Carrusel de tarjetas del día */
+  #hoyTop.v11-deck { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px 4px; scroll-padding: 0 16px; }
+  #hoyTop.v11-deck::-webkit-scrollbar { display: none; }
+  #hoyTop.v11-deck > * { flex: 0 0 86%; scroll-snap-align: start; margin: 0 !important; min-width: 0; }
+  #hoyTop.v11-deck > .card, #hoyTop.v11-deck > button.card { height: auto; align-self: stretch; }
+  #hoyTop.v11-deck > :only-child { flex-basis: 100%; }
+  .v11-dots { display: flex; justify-content: center; gap: 6px; margin-top: 8px !important; }
+  .v11-dots i { width: 6px; height: 6px; border-radius: 99px; background: rgba(255, 255, 255, .18); transition: width .25s ease, background .25s ease; }
+  .v11-dots i.on { width: 18px; background: var(--ac); }
+  body.v11 #notebooksCard { display: none; }
+  .nb-slide > .card { height: 100%; margin: 0; }
+  /* Accesos rápidos en una fila */
+  .quick-strip { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
+  .quick-strip::-webkit-scrollbar { display: none; }
+  .qs { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 14px; border-radius: 99px; font-size: 13px; font-weight: 700; color: var(--fg); background: rgba(var(--qc), .1); border: 1px solid rgba(var(--qc), .3); }
+  .qs i { color: rgb(var(--qc)); }
+  .qs:active { transform: scale(.96); }
+  /* SOS: círculo pequeño que no tapa */
+  body.v11 .sos-fab { width: 46px; height: 46px; padding: 0; justify-content: center; font-size: 0; letter-spacing: 0; border-radius: 99px; opacity: .92; }
+  body.v11 .sos-fab i, body.v11 .sos-fab svg { font-size: 19px; }
+  /* Agenda: herramientas en una fila */
+  .tool-strip { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
+  .tool-strip::-webkit-scrollbar { display: none; }
+  .tool-strip .cat-btn { flex: none; flex-direction: row; gap: 8px; height: 40px; padding: 0 14px; border-radius: 99px; font-size: 12.5px; min-height: 0; }
+  /* Dinero: deudas compactas */
+  .debt-row { padding: 12px 14px; }
+  /* Línea de hoy: la tarea de ahora brilla suave */
+  body.v11 .dl-item.now { box-shadow: 0 0 0 1px rgba(var(--ac-rgb), .5), 0 10px 30px -14px rgba(var(--ac-rgb), .9); animation: v11Glow 3.2s ease-in-out infinite; }
+  @keyframes v11Glow { 50% { box-shadow: 0 0 0 1px rgba(var(--ac-rgb), .75), 0 12px 36px -12px rgba(var(--ac-rgb), 1); } }
+  .dl-item.nn .dl-t { color: #fff; }
+  .nn-lock { color: var(--amber); font-size: .85em; margin-right: 2px; }
+  .nn-toggle.on { border-color: rgba(251, 191, 36, .55); color: #fde68a; background: rgba(251, 191, 36, .1); }
+  .nn-card { border-color: rgba(251, 191, 36, .35); }
+  .nn-li { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; font-size: 13px; color: var(--fg); padding: 6px 8px; border-radius: 10px; background: rgba(10, 10, 12, .35); }
+  .nn-li i, .nn-li svg { color: var(--amber); flex: none; }
+  .nn-li.done { opacity: .6; } .nn-li.done i, .nn-li.done svg { color: var(--mint); }
+  .nn-li .truncate { flex: 1; min-width: 0; }
+  /* Entrada suave al cambiar de pestaña */
+  .v11-in { animation: v11In .32s cubic-bezier(.2, .8, .2, 1); }
+  @keyframes v11In { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  html[data-motion="off"] .v11-in, html[data-motion="off"] body.v11 .dl-item.now { animation: none; }
+  @media (prefers-reduced-motion: reduce) { .v11-in, body.v11 .dl-item.now { animation: none; } }
+  /* Títulos de tarjeta con una línea de color */
+  body.v11 .card > .eyebrow:first-child, body.v11 .card > h2.eyebrow:first-child { position: relative; }
+  /* Funciones en Ajustes */
+  .fn-row { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .fn-row:first-of-type { border-top: 0; }
+  .fn-ic { width: 34px; height: 34px; flex: none; border-radius: 11px; display: grid; place-items: center; background: rgba(var(--ac-rgb), .12); color: var(--ac); font-size: 14px; }
+  /* Mi persona */
+  .pil-mini { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 12px; }
+  .pil-mini span { position: relative; height: 54px; border-radius: 10px; background: rgba(10, 10, 12, .45); border: 1px solid var(--line); overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
+  .pil-mini span i { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, rgba(var(--pc), .95), rgba(var(--pc), .45)); border-radius: 8px 8px 0 0; transition: height .6s cubic-bezier(.2, .8, .2, 1); }
+  .pil-mini span b, .pil-mini span svg { position: relative; font-size: 11px; color: #fff; margin-bottom: 5px; opacity: .9; }
+  .pil-row { display: flex; gap: 10px; align-items: flex-start; }
+  .pil-ic { width: 30px; height: 30px; flex: none; border-radius: 10px; display: grid; place-items: center; background: rgba(var(--pc), .16); color: rgb(var(--pc)); font-size: 13px; }
+  .report-stamp { text-align: center; font-family: var(--font-display); font-weight: 900; font-size: 26px; letter-spacing: .14em; padding: 14px; border-radius: 18px; border: 2px dashed; transform: rotate(-1.5deg); }
+  .report-stamp small { display: block; font-size: 11.5px; letter-spacing: .04em; font-weight: 600; margin-top: 2px; color: var(--muted); }
+  .report-stamp.ok { color: var(--mint); border-color: rgba(52, 211, 153, .6); background: rgba(52, 211, 153, .06); }
+  .report-stamp.bad { color: var(--amber); border-color: rgba(251, 191, 36, .55); background: rgba(251, 191, 36, .05); }
+  .report-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .report-grid div { text-align: center; padding: 10px 4px; border-radius: 14px; background: rgba(var(--pc), .1); border: 1px solid rgba(var(--pc), .3); }
+  .report-grid i, .report-grid svg { color: rgb(var(--pc)); }
+  .report-grid b { display: block; font-family: var(--font-display); font-size: 17px; color: #fff; margin-top: 4px; }
+  .report-grid span { display: block; font-size: 10px; color: var(--muted); line-height: 1.2; margin-top: 2px; }
+  /* Palabra del día */
+  .word-big { font-family: var(--font-display); font-weight: 800; font-size: 26px; color: var(--ac); margin: 4px 0 2px; letter-spacing: .01em; }
+  .sp-timer { text-align: center; font-family: var(--font-display); font-weight: 800; font-size: 44px; color: var(--ac); }
+  /* Pausa fósforo */
+  .fos-wrap { display: grid; place-items: center; gap: 8px; padding: 14px 0 6px; }
+  .fos-orb { width: 120px; height: 120px; border-radius: 99px; background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .5), rgba(232, 121, 98, .85) 45%, rgba(127, 29, 29, .9)); box-shadow: 0 0 60px -10px rgba(232, 121, 98, .9); transform: scale(.8); }
+  .fos-txt { font-family: var(--font-display); font-weight: 800; font-size: 22px; color: #fff; margin-top: 18px; }
+  .pres-opt i, .pres-opt svg { width: 18px; color: var(--ac); margin-right: 6px; }
 </style>
 </head>
 <body>
@@ -2370,7 +2515,7 @@ button, a, input, select, textarea, [data-act] { touch-action: manipulation; }
 /* =========================================================
    CONFIGURACIÓN
    ========================================================= */
-const APP_VERSION = '9.0.0';
+const APP_VERSION = '11.0.0';
 /* Huella (SHA-256) del correo del dueño: solo esa cuenta ve el Modo creador. No guarda el correo en texto. */
 const OWNER_HASH = '47d538ce808d885cef7fcfd5718ccc10ad89582a4302e3abaa40002f40ed3065';
 const EXT_KEY = 'centro_tdah_ext';
@@ -3163,13 +3308,13 @@ function renderHoyTop() {
       <p class="text-[12.5px] muted">Hoy solo cuentan ${plural(state.pause.items.length, 'cosa mínima', 'cosas mínimas')}. Tu racha está protegida y las tareas sin hacer pasaron a mañana.</p>
     </div>`);
   }
-  if (state.meta.onboarded && state.meta.seenVer !== '9.0') { state.meta.news5 = true; state.meta.seenVer = '9.0'; }
+  if (state.meta.onboarded && state.meta.seenVer !== '11.0') { state.meta.news5 = true; state.meta.seenVer = '11.0'; }
   if (state.meta.news5 || state.meta.news4) {
     parts.push(`<div class="card card-neon space-y-3">
       <div class="flex items-start gap-3">
         <div class="cult-mark">${SEC_CULTURE.hoy.mark}</div>
         <div class="flex-1 min-w-0"><p class="font-display font-bold text-[15px] text-white">Bienvenido a la versión ${esc(APP_VERSION.split('.').slice(0, 2).join('.'))}</p>
-        <p class="text-[12.5px] muted leading-snug mt-0.5">Nuevo diseño: tu día con anillo y la tarjeta «Ahora», el Modo Ahora para arrancar, la escalera en columnas y una barra de abajo con «Más». Prisma entiende correcciones, varias órdenes a la vez y preguntas sobre tus datos, y puedes conectarle una IA. Haz la guía para verlo.</p></div>
+        <p class="text-[12.5px] muted leading-snug mt-0.5">Diseño más limpio: tus tarjetas del día ahora se deslizan de lado. Hay funciones nuevas (Mi persona, No negociables, Pausa fósforo, Crecer, Modo Rescate, Google Calendar y más): enciéndelas en Ajustes → Funciones.</p></div>
         <button class="icon-btn" data-act="newsDismiss" aria-label="Ocultar novedades"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <button class="btn btn-primary btn-sm w-full" data-act="guide"><i class="fa-solid fa-hand-pointer"></i> Hacer la guía interactiva</button>
@@ -3504,13 +3649,11 @@ function renderAgenda() {
       ${rows || `<p class="text-[13px] dim text-center py-3">Nada agendado. Agrega una tarea o un bloque de rutina.</p>`}
       ${loose.length ? `<p class="eyebrow pt-2">Sin hora</p>${loose.map(t => `<button class="tl-item task" data-act="taskOpen" data-id="${esc(t.id)}">${itemIcon({ kind: 'task' })}<span class="flex-1 min-w-0 font-display font-bold text-[14px] text-white truncate ${t.done ? 'line-through opacity-60' : ''}">${esc(t.title)}</span><span class="check" style="${t.done ? 'color:#10170f;background:var(--mint);border-color:var(--mint)' : ''}"><i class="fa-solid fa-check"></i></span></button>`).join('')}` : ''}
     </div>
-    <div class="grid grid-cols-4 gap-2">
+    <div class="tool-strip">
       <button class="cat-btn" data-act="recurrentAdd"><i class="fa-solid fa-repeat ac"></i>Repetir</button>
-      <button class="cat-btn" data-act="routineAdd"><i class="fa-solid fa-font ac"></i>Bloque</button>
+      <button class="cat-btn" data-act="routineAdd"><i class="fa-solid fa-cubes ac"></i>Bloque</button>
       <button class="cat-btn" data-act="editStep" data-step="horario"><i class="fa-solid fa-briefcase ac"></i>Horario</button>
       <button class="cat-btn" data-act="exportICS"><i class="fa-brands fa-google text-emerald-300"></i>Alarmas</button>
-    </div>
-    <div class="grid grid-cols-3 gap-2">
       <button class="cat-btn" data-act="planWeek"><i class="fa-solid fa-table-cells-large ac"></i>Ordenar semana</button>
       <button class="cat-btn" data-act="bulkAdd"><i class="fa-solid fa-list-ul ac"></i>Agregar varias</button>
       <button class="cat-btn" data-act="boardOpen"><i class="fa-solid fa-chalkboard ac"></i>Pizarra</button>
@@ -3559,7 +3702,7 @@ function routinesHTML() {
       ${secIconHTML(secOf(r.name), true)}
       <div class="flex-1 min-w-0"><p class="text-[14px] font-semibold text-white truncate">${esc(r.name)}</p><p class="text-[11.5px] muted num">${esc(r.time)} · ${r.dur} min · ${daysLabel(r.days)}</p></div>
       <button class="icon-btn" data-act="routineEdit" data-id="${esc(r.id)}" aria-label="Editar ${esc(r.name)}"><i class="fa-solid fa-pen"></i></button>
-    </div>`).join('') : `<p class="text-[13px] dim">Crea bloques con una letra (como en tu pizarra): H higiene, M mascotas, P tareas pesadas… Aparecen en tu día a la hora que elijas.</p>`}
+    </div>`).join('') : `<p class="text-[13px] dim">Crea bloques que se repiten, como higiene, mascotas o tareas pesadas. Aparecen en tu día a la hora que elijas.</p>`}
   </div>`;
 }
 function daysLabel(days) {
@@ -4282,15 +4425,14 @@ function renderFinanzas() {
   $('#debtsList').innerHTML = debts.length ? debts.map(d => {
     const rem = debtRemaining(d);
     const pct = d.initial ? Math.min(100, d.paid / d.initial * 100) : 0;
-    return `<div class="env space-y-2">
-      <div class="flex items-center justify-between gap-2">
-        <p class="font-display font-bold text-[14.5px] text-white truncate">${esc(d.name)}</p>
+    return `<div class="env debt-row">
+      <div class="flex items-center gap-3">
+        <div class="flex-1 min-w-0"><p class="text-[14px] font-semibold text-white truncate">${esc(d.name)}</p><p class="text-[11.5px] muted num">Pagado ${clp(d.paid)} de ${clp(d.initial)} · <span class="text-emerald-300">${pct > 0 && pct < 10 ? pct.toFixed(1) : Math.round(pct)}%</span></p></div>
+        <p class="font-display font-black text-[20px] leading-none num ${rem === 0 ? 'text-emerald-300' : 'text-rose-300'}">${clp(rem)}</p>
         <button class="icon-btn !w-8 !h-8" data-act="debtEdit" data-id="${esc(d.id)}" aria-label="Editar ${esc(d.name)}"><i class="fa-solid fa-pen"></i></button>
       </div>
-      <p class="font-display font-black text-[30px] leading-none num ${rem === 0 ? 'text-emerald-300' : 'text-rose-300'}">${clp(rem)}</p>
-      <p class="text-[12px] muted num">Pagado ${clp(d.paid)} de ${clp(d.initial)} · <span class="text-emerald-300">${pct > 0 && pct < 10 ? pct.toFixed(1) : Math.round(pct)}%</span></p>
-      <span class="bar mint lg"><i style="width:${pct}%"></i><span class="tick" style="left:25%"></span><span class="tick" style="left:50%"></span><span class="tick" style="left:75%"></span></span>
-      <p class="text-[12px] dim">${esc(debtProjection(d))}</p>
+      <span class="bar mint mt-2"><i style="width:${pct}%"></i></span>
+      ${d.paid > 0 ? `<p class="text-[11.5px] dim mt-1.5">${esc(debtProjection(d))}</p>` : ''}
     </div>`;
   }).join('') : `<div class="env text-center"><p class="text-[14px] text-white font-semibold">Sin deudas registradas</p><p class="text-[12.5px] muted mt-1">Si tienes una tarjeta o crédito por pagar, agrégala para ver cómo baja con cada abono.</p></div>`;
   const sel = selectedDebt();
@@ -6571,7 +6713,7 @@ function exitNotify(text) {
   toast(text, 'warn', 6000);
   try {
     if ('Notification' in window && Notification.permission === 'granted') {
-      if (navigator.serviceWorker && navigator.serviceWorker.ready) navigator.serviceWorker.ready.then(r => r.showNotification('Control', { body: text, tag: 'salida', renotify: true, icon: 'icon-192.png', vibrate: [200, 100, 200] })).catch(() => { new Notification('Control', { body: text }); });
+      if (navigator.serviceWorker && navigator.serviceWorker.ready) navigator.serviceWorker.ready.then(r => r.showNotification('Control', { body: text, tag: 'salida', renotify: true, icon: 'icon-192.png', badge: 'badge-96.png', vibrate: [200, 100, 200] })).catch(() => { new Notification('Control', { body: text }); });
       else new Notification('Control', { body: text });
     }
   } catch (e) { /* nada */ }
@@ -8070,7 +8212,7 @@ function renderHoyLine() {
     <span class="bar mt-2"><i style="width:${pct}%"></i></span>
     ${pastDone.length ? `<button class="link-btn mt-2" data-act="togglePast">${showPast ? 'Ocultar' : 'Ver'} lo que ya pasó (${pastDone.length})</button>` : ''}
     ${visibleTimed.length ? `<div class="day-line mt-1">${visibleTimed.map(e => rowHTML(e, now)).join('')}</div>` : ''}
-    ${loose.length ? `<p class="eyebrow mt-3 mb-1">Durante el día</p><div>${loose.map(e => rowHTML(e, now)).join('')}</div>` : ''}
+    ${loose.length ? `<p class="eyebrow mt-3 mb-1">Durante el día</p><div>${(ui.showLoose ? loose : loose.filter(e => !e.done).slice(0, 3)).map(e => rowHTML(e, now)).join('')}</div>${loose.length > 3 ? `<button class="link-btn mt-1" data-act="looseToggle">${ui.showLoose ? 'Ver menos' : `Ver todo (${loose.length})`}</button>` : ''}` : ''}
     ${opts.length ? (green ? `<p class="eyebrow mt-3 mb-1" style="color:var(--mint)">Opcionales · si te sobra energía</p><div>${opts.map(e => rowHTML(e, now)).join('')}</div>` : `<p class="text-[11.5px] dim mt-3">${plural(opts.length, 'tarea opcional espera', 'tareas opcionales esperan')} a que marques verde.</p>`) : ''}
     ${totN && doneN === totN ? `<p class="text-center font-display font-bold text-[15px] text-white mt-3">🏆 Día completo. Descansa sin culpa.</p>` : ''}
     <div class="flex justify-between mt-3"><button class="link-btn" data-act="missionAdd"><i class="fa-solid fa-plus"></i> Tarea diaria</button><button class="link-btn" data-act="tab" data-tab="agenda">Agenda <i class="fa-solid fa-chevron-right text-[10px]"></i></button></div>
@@ -8137,7 +8279,7 @@ function canNotify() { return 'Notification' in window && Notification.permissio
 function appNotify(title, body, tag) {
   try {
     if (!canNotify()) return false;
-    const opts = { body, tag: tag || 'ctdah', renotify: true, icon: 'icon-192.png', badge: 'icon-192.png', vibrate: [200, 100, 200] };
+    const opts = { body, tag: tag || 'ctdah', renotify: true, icon: 'icon-192.png', badge: 'badge-96.png', vibrate: [200, 100, 200] };
     if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.ready.then(r => r.showNotification(title, opts)).catch(() => { new Notification(title, opts); });
     else new Notification(title, opts);
     return true;
@@ -14667,6 +14809,1570 @@ Object.assign(V5_ACTIONS, {
   aiCfg: () => { closeModal(); setTimeout(() => openAiCfg(), 30); },
   aiProv: el => { closeModal(); setTimeout(() => openAiCfg(el.dataset.k), 30); },
   prismaCfg: () => { closeModal(); setTimeout(() => { openPrismaCfg(); const body = $('#modalRoot .modal-body') || $('#modalRoot .modal-sheet'); if (body) { const first = body.querySelector('.env'); if (first) first.insertAdjacentHTML('afterend', _prCfgExtra()); } }, 30); }
+});
+
+/* =========================================================
+   v10 · MODO RESCATE
+   Vigilancia apagada por defecto. Si la enciendes, la app mira todas las secciones,
+   te avisa cuando hay riesgo y tú decides si activas el modo. Una vez activo,
+   no se apaga hasta cumplir la meta. Después vuelve todo a la normalidad.
+   ========================================================= */
+function rsX() {
+  const r = state.rescue = (state.rescue && typeof state.rescue === 'object') ? state.rescue : {};
+  if (typeof r.watch !== 'boolean') r.watch = false;
+  if (!Array.isArray(r.history)) r.history = [];
+  if (!r.offer || typeof r.offer !== 'object') r.offer = {};
+  if (r.active && (!Array.isArray(r.active.objs) || !r.active.start)) r.active = null;
+  return r;
+}
+function rsActive() { return !!(state && state.rescue && state.rescue.active); }
+function rsGoal() { return rsActive() ? state.rescue.active.goal : null; }
+
+/* ---------- Lo que la app vigila en cada sección ---------- */
+const RS_AREAS = {
+  dinero: { name: 'Dinero', icon: 'fa-wallet' },
+  hoy: { name: 'Responsabilidades', icon: 'fa-briefcase' },
+  cuerpo: { name: 'Cuerpo', icon: 'fa-person-running' },
+  mente: { name: 'Mente', icon: 'fa-yin-yang' },
+  casa: { name: 'Casa', icon: 'fa-house-chimney' }
+};
+function rsMonthSpent(mk) { return state.finance.history.filter(h => h.kind === 'gasto' && monthKey(h.ts) === mk).reduce((a, h) => a + (h.amount || 0), 0); }
+function rsRisks() {
+  const out = [];
+  const add = (area, key, sev, text) => out.push({ area, key, sev, text });
+  const k = calKey(), mk = monthKey(Date.now()), today = new Date().getDate();
+  try {
+    if (secOn('finanzas')) {
+      const f = state.finance;
+      const debt = activeDebts().reduce((a, d) => a + debtRemaining(d), 0);
+      const inc = monthlyPlanIncome();
+      if (debt > 0 && (inc ? debt > inc : debt >= 300000)) add('dinero', 'deuda', 2, `Debes ${clp(debt)}${inc ? ': más de lo que entra en un mes' : ''}.`);
+      const lateRec = state.recurrents.filter(r => r.amount > 0 && r.next && r.next < k).length;
+      const lateDebt = activeDebts().filter(d => d.due > 0 && d.dueDay && today > d.dueDay && !f.history.some(h => h.kind === 'abono' && h.debtId === d.id && monthKey(h.ts) === mk)).length;
+      if (lateRec + lateDebt) add('dinero', 'atraso', 3, `Tienes ${plural(lateRec + lateDebt, 'pago atrasado', 'pagos atrasados')}.`);
+      const incM = incomeThisMonth(), spent = rsMonthSpent(mk);
+      if (incM > 0 && spent > incM) add('dinero', 'gastoMayor', 3, `Este mes gastaste ${clp(spent)} y entraron ${clp(incM)}.`);
+      const c = ladderCfg();
+      if (c.ocioMonth > 0 && ocioSpent(mk) > c.ocioMonth) add('dinero', 'ocio', 2, 'Ya te pasaste del ocio del mes.');
+      const g = f.history.filter(h => h.kind === 'gasto');
+      if (g.length >= 5) { const d = Math.floor((Date.now() - g[0].ts) / 86400e3); if (d >= 5) add('dinero', 'registro', 1, `Llevas ${d} días sin anotar gastos.`); }
+    }
+    const late = state.tasks.filter(t => !t.done && t.date < k && t.date >= addDays(k, -7)).length;
+    if (late >= 3) add('hoy', 'tareas', 2, `Tienes ${plural(late, 'tarea atrasada', 'tareas atrasadas')} de esta semana.`);
+    if (Object.keys(state.activity || {}).length > 7) {
+      let idle = 0;
+      for (let i = 1; i <= 4; i++) if (!state.activity[addDays(dayKey(), -i)]) idle++;
+      if (idle >= 3) add('hoy', 'pausa', 2, `${idle} de los últimos 4 días sin marcar nada.`);
+    }
+    if (secOn('cuerpo') && state.training.plan) {
+      const last = Object.keys(state.training.log).filter(x => state.training.log[x].fin).sort().pop();
+      const since = daysBetween(last || state.training.plan.since || k, k);
+      if (since >= 10) add('cuerpo', 'entreno', 1, `Llevas ${since} días sin entrenar.`);
+    }
+    if (secOn('mente')) {
+      const ci = state.mente.checkins.filter(c => Date.now() - c.ts < 4 * 86400e3);
+      if (ci.filter(c => moodScore(c) <= 3).length >= 3) add('mente', 'animo', 2, 'Varios registros de ánimo bajo en los últimos días.');
+      const sl = ci.filter(c => c.sleep != null);
+      if (sl.length >= 3 && sl.reduce((a, c) => a + c.sleep, 0) / sl.length < 6) add('cuerpo', 'sueno', 2, 'Estás durmiendo menos de 6 horas.');
+    }
+    if (secOn('casa') && secOn('agenda.zonas') && typeof zoneOf === 'function') {
+      let miss = 0;
+      for (let i = 1; i <= 7; i++) { const d = addDays(k, -i); if (zoneOf(d) && !(state.adone[d] || {}).zona) miss++; }
+      if (miss >= 4) add('casa', 'zonas', 1, `${miss} zonas de limpieza sin hacer esta semana.`);
+    }
+  } catch (e) { if (typeof errPush === 'function') errPush('rescate: ' + e.message); }
+  return out;
+}
+function rsQualifies(risks) { return risks.some(r => r.sev >= 3) || risks.reduce((a, r) => a + r.sev, 0) >= 4; }
+
+/* ---------- Metas y objetivos (cortos y realistas) ---------- */
+const RS_GOALS = {
+  crisis: { title: 'Salir de la crisis', icon: 'fa-life-ring', desc: 'Ordenar la plata, cumplir en el trabajo y cuidar lo básico. Dura de 2 a 3 semanas.' },
+  ahorro: { title: 'Meta de ahorro del mes', icon: 'fa-piggy-bank', desc: 'Apartar un monto este mes sin salirte del límite diario.' },
+  ritmo: { title: 'Recuperar el ritmo', icon: 'fa-wave-square', desc: 'Volver a cumplir lo del día, dormir a tu hora y registrar cómo estás.' }
+};
+function rsHasWork() { return Object.values(state.schedule.days || {}).some(d => d && d.work); }
+function rsZonesOn() { if (!secOn('casa') || !secOn('agenda.zonas') || typeof zoneOf !== 'function') return false; for (let i = 0; i < 7; i++) if (zoneOf(addDays(calKey(), i))) return true; return false; }
+function rsSavedNow() { const f = state.finance; return (f.emergency || 0) + (state.vault ? state.vault.balance || 0 : 0) + state.goals.reduce((a, g) => a + (g.saved || 0), 0); }
+function rsBuild(goal) {
+  const o = [];
+  const casa = () => { if (!secOn('casa')) return; if (rsZonesOn()) o.push({ id: 'zona', area: 'casa', type: 'auto', target: 8, text: 'Hacer la zona de limpieza del día' }); else o.push({ id: 'orden', area: 'casa', type: 'daily', target: 8, text: '10 minutos de orden en casa' }); };
+  if (goal === 'crisis') {
+    if (secOn('finanzas')) {
+      o.push({ id: 'listas', area: 'dinero', type: 'auto', target: 1, text: 'Anotar en Dinero todas tus deudas y cuentas fijas' });
+      o.push({ id: 'gastos', area: 'dinero', type: 'daily', target: 14, text: 'Anotar tus gastos del día sin pasarte del límite' });
+      o.push({ id: 'cuentas', area: 'dinero', type: 'auto', target: 1, text: 'Pagar las cuentas fijas y la cuota de la deuda del mes' });
+    }
+    if (rsHasWork()) o.push({ id: 'llegar', area: 'hoy', type: 'daily', target: 10, work: true, text: 'Llegar al trabajo 20 minutos antes y presentable' });
+    if (secOn('cuerpo')) o.push({ id: 'entreno', area: 'cuerpo', type: 'auto', target: 6, text: 'Terminar 6 entrenamientos' });
+    if (secOn('mente')) o.push({ id: 'checkin', area: 'mente', type: 'auto', target: 10, text: 'Registrar cómo te sientes 10 días' });
+    casa();
+  } else if (goal === 'ahorro') {
+    const amt = Math.max(10000, Math.round(monthlyPlanIncome() * 0.1 / 5000) * 5000);
+    o.push({ id: 'ahorro', area: 'dinero', type: 'auto', target: amt, money: true, text: `Apartar ${clp(amt)} este mes` });
+    o.push({ id: 'gastos', area: 'dinero', type: 'daily', target: 10, text: 'Anotar tus gastos del día sin pasarte del límite' });
+    if (rsHasWork()) o.push({ id: 'llegar', area: 'hoy', type: 'daily', target: 6, work: true, text: 'Llegar al trabajo 20 minutos antes y presentable' });
+    if (secOn('cuerpo')) o.push({ id: 'entreno', area: 'cuerpo', type: 'auto', target: 4, text: 'Terminar 4 entrenamientos' });
+  } else {
+    o.push({ id: 'dia', area: 'hoy', type: 'daily', target: 7, text: 'Terminar las 3 cosas más importantes del día' });
+    if (rsHasWork()) o.push({ id: 'llegar', area: 'hoy', type: 'daily', target: 6, work: true, text: 'Llegar al trabajo 20 minutos antes y presentable' });
+    o.push({ id: 'dormir', area: 'cuerpo', type: 'daily', target: 7, text: 'Acostarte a tu hora' });
+    if (secOn('mente')) o.push({ id: 'checkin', area: 'mente', type: 'auto', target: 5, text: 'Registrar cómo te sientes 5 días' });
+    casa();
+  }
+  return o;
+}
+function rsPickGoal(risks) {
+  const h = rsX().history;
+  if (risks.some(r => r.area === 'dinero' && r.sev >= 3)) return 'crisis';
+  if (!h.some(x => x.goal === 'crisis' && x.done) && risks.some(r => r.area === 'dinero')) return 'crisis';
+  if (risks.some(r => r.area === 'dinero')) return 'ahorro';
+  return 'ritmo';
+}
+/* Valor actual de un objetivo */
+function rsVal(o, a) {
+  a = a || state.rescue.active;
+  if (o.type === 'daily') return Object.keys(a.log || {}).filter(d => a.log[d][o.id]).length;
+  const from = a.start;
+  switch (o.id) {
+    case 'listas': return (state.finance.debts.length + (state.finance.plan.fixed || []).length) > 0 ? 1 : 0;
+    case 'cuentas': {
+      const k = calKey();
+      if (state.recurrents.some(r => r.amount > 0 && r.next && r.next < k)) return 0;
+      if (!(state.finance.debts.length + (state.finance.plan.fixed || []).length)) return 0;
+      return ladderSteps().filter(s => s.group === 'fijo' || s.group === 'deuda').every(s => s.left <= 0) ? 1 : 0;
+    }
+    case 'entreno': return Object.keys(state.training.log).filter(d => d >= from && state.training.log[d].fin).length + (state.body.sports || []).filter(x => x.day >= from).length;
+    case 'checkin': return new Set(state.mente.checkins.filter(c => c.day >= from).map(c => c.day)).size;
+    case 'zona': return Object.keys(state.adone).filter(d => d >= from && state.adone[d].zona).length;
+    case 'ahorro': return Math.max(0, rsSavedNow() - ((a.base || {}).saved || 0));
+  }
+  return 0;
+}
+function rsDone(o, a) { return rsVal(o, a) >= o.target; }
+function rsProgress(a) {
+  a = a || state.rescue.active;
+  if (!a || !a.objs.length) return 0;
+  return Math.round(a.objs.reduce((s, o) => s + Math.min(1, rsVal(o, a) / o.target), 0) / a.objs.length * 100);
+}
+function rsDays(a) { return daysBetween((a || state.rescue.active).start, calKey()) + 1; }
+
+/* ---------- Activar, marcar, terminar ---------- */
+function rsActivate(goal, reasons) {
+  const r = rsX();
+  if (r.active) return;
+  r.active = { id: 'rs' + uid(), goal, start: calKey(), startTs: Date.now(), objs: rsBuild(goal), log: {}, base: { saved: rsSavedNow() }, reasons: (reasons || []).slice(0, 6), n: r.history.length + 1 };
+  r.offer = {};
+  snapshotUndo('Antes del Modo Rescate');
+  save(); renderAll();
+  sound('finish'); vibrate([40, 30, 80]);
+  toast(`Modo Rescate activo: ${RS_GOALS[goal].title} 🛟`, 'ok', 4500);
+}
+function rsWorkToday() { const d = state.schedule.days[parseKey(calKey()).getDay()]; return !!(d && d.work); }
+function rsMark(id) {
+  const a = rsActive() && state.rescue.active;
+  if (!a) return;
+  const o = a.objs.find(x => x.id === id);
+  if (!o || o.type !== 'daily') return;
+  const k = calKey();
+  a.log[k] = a.log[k] || {};
+  if (a.log[k][id]) { delete a.log[k][id]; loseXP(20); save(); renderAll(); return; }
+  if (o.work && !rsWorkToday()) return toast('Hoy no trabajas: este se marca los días de trabajo.', 'info');
+  if (id === 'gastos' && secOn('finanzas.ocio')) { const sp = todaySpend(); if (sp.left < 0) return toast('Hoy te pasaste del límite. Mañana cuenta de nuevo, sin culpa.', 'warn', 4500); }
+  a.log[k][id] = 1;
+  reward(20, 5); /* doble de lo normal: es lo que más importa ahora */
+  sound('check'); vibrate(12);
+  save(); renderAll();
+}
+function rsAdjust() {
+  /* Que no dure demasiado: a los 28 días los objetivos diarios bajan a lo que falta + 3 */
+  const a = state.rescue.active;
+  if (!a || a.adjusted || rsDays(a) < 28) return;
+  a.adjusted = true;
+  a.objs.forEach(o => { if (o.type === 'daily' || o.id === 'entreno' || o.id === 'checkin' || o.id === 'zona') o.target = Math.min(o.target, rsVal(o, a) + 3); });
+  save();
+  toast('Llevas 4 semanas en rescate: ajusté los objetivos para que termines pronto.', 'info', 5000);
+}
+function rsCheckFinish() {
+  const r = rsX(), a = r.active;
+  if (!a) return false;
+  rsAdjust();
+  if (!a.objs.every(o => rsDone(o, a))) return false;
+  r.history.push({ id: a.id, goal: a.goal, start: a.start, end: calKey(), days: rsDays(a), done: true });
+  r.history = r.history.slice(-20);
+  r.active = null;
+  r.lastEnd = Date.now();
+  reward(150, 40);
+  save();
+  setTimeout(() => {
+    celebrate('big'); sound('finish'); vibrate([60, 40, 140]);
+    openModal({ title: '¡Meta cumplida! 🎉', html: `<p class="text-[14px] muted leading-relaxed">Terminaste «${esc(RS_GOALS[a.goal].title)}» en ${plural(rsDays(a), 'día', 'días')}. La app vuelve a la normalidad.</p>
+      <p class="text-[13px] muted leading-relaxed">La vigilancia sigue encendida. Si algo vuelve a fallar, te ofrezco una meta nueva${a.goal === 'crisis' ? ', como una meta de ahorro mensual' : ''}.</p>`, actions: [{ label: 'Seguir', kind: 'btn-primary', icon: 'fa-check' }] });
+  }, 400);
+  renderAll();
+  return true;
+}
+
+/* ---------- Ofrecer (y volver a ofrecer) ---------- */
+function rsOfferDue(risks) {
+  const r = rsX();
+  if (!r.watch || r.active || !state.meta.onboarded || !rsQualifies(risks)) return false;
+  if (r.lastEnd && Date.now() - r.lastEnd < 2 * 86400e3) return false;
+  const o = r.offer;
+  if (!o.declinedAt) return o.shownDay !== calKey();
+  const old = String(o.sig || '').split(',');
+  const fresh = risks.some(x => !old.includes(x.key));
+  const persists = Date.now() - o.declinedAt > 3 * 86400e3;
+  return (fresh || persists) && o.shownDay !== calKey();
+}
+function rsOpenOffer(risks, manual) {
+  risks = risks || rsRisks();
+  const r = rsX();
+  const goal = rsPickGoal(risks);
+  const G = RS_GOALS[goal];
+  const objs = rsBuild(goal);
+  r.offer.shownDay = calKey();
+  save();
+  const reasons = risks.slice().sort((a, b) => b.sev - a.sev).slice(0, 6);
+  openModal({
+    title: 'Modo Rescate',
+    html: `<p class="text-[14px] muted leading-relaxed -mt-1">${reasons.length ? 'Veo señales de que las cosas se están complicando:' : 'Ahora no veo señales de riesgo, pero puedes activarlo igual.'}</p>
+      ${reasons.length ? `<div class="space-y-1.5">${reasons.map(x => `<div class="rs-reason rs-s${x.sev}"><i class="fa-solid ${RS_AREAS[x.area].icon}"></i><span>${esc(x.text)}</span></div>`).join('')}</div>` : ''}
+      <div class="rs-goalbox"><p class="eyebrow">Meta propuesta</p><p class="font-display font-bold text-white text-[16px] mt-1"><i class="fa-solid ${G.icon} ac"></i> ${esc(G.title)}</p><p class="text-[12.5px] muted mt-1">${esc(G.desc)}</p>
+      <ul class="rs-objlist">${objs.map(o => `<li><i class="fa-solid ${RS_AREAS[o.area].icon}"></i>${esc(o.text)}${o.type === 'daily' ? ` · ${o.target} días` : ''}</li>`).join('')}</ul></div>
+      <p class="text-[12.5px] dim leading-relaxed"><i class="fa-solid fa-lock"></i> Si lo activas, <b>no se puede apagar</b> hasta cumplir la meta. Mientras tanto escondo la bóveda, las metas de compra, la temporada y otras cosas que distraen, y el ocio del mes baja para que el resto vaya a la deuda.</p>`,
+    actions: [
+      { label: 'Ahora no', onClick: () => { const x = rsX(); x.offer = { declinedAt: Date.now(), sig: risks.map(y => y.key).join(','), shownDay: calKey() }; save(); renderAll(); if (!manual) toast('Ok. Te lo vuelvo a ofrecer si algo cambia.', 'info'); } },
+      { label: 'Activar', kind: 'btn-primary', icon: 'fa-life-ring', onClick: () => { setTimeout(() => rsConfirm(goal, reasons.map(y => y.text)), 60); } }
+    ]
+  });
+}
+function rsConfirm(goal, reasons) {
+  openModal({
+    title: '¿Activamos el rescate?',
+    html: `<p class="text-[14px] muted leading-relaxed">Una vez activo, <b class="text-white">solo se apaga cuando cumplas todos los objetivos</b>. No hay botón para salir.</p><p class="text-[13px] muted">Si en algún momento algo no es realista, cuéntamelo y lo ajustamos juntos.</p>`,
+    actions: [{ label: 'Volver' }, { label: 'Sí, activar', kind: 'btn-primary', icon: 'fa-lock', onClick: () => rsActivate(goal, reasons) }]
+  });
+}
+function rsMaybeOffer() {
+  if (ui.tab !== 'hoy' || ui.rsOfferLock) return;
+  if (!$('#modalRoot').hidden || ui.nowModeKey) return;
+  const r = state.rescue;
+  if (!r || !r.watch || r.active) return;
+  const risks = rsRisks();
+  if (!rsOfferDue(risks)) return;
+  ui.rsOfferLock = true;
+  setTimeout(() => { ui.rsOfferLock = false; if ($('#modalRoot').hidden && ui.tab === 'hoy') rsOpenOffer(risks); }, 900);
+}
+
+/* ---------- Tarjeta en Hoy ---------- */
+function rsCardHTML() {
+  const r = state.rescue;
+  if (!r || (!r.watch && !r.active)) return '';
+  if (!r.active) {
+    if (!r.offer || !r.offer.declinedAt) return '';
+    const risks = rsRisks();
+    if (!rsQualifies(risks)) return '';
+    return `<button class="card w-full text-left flex items-center gap-3 rs-mini" data-act="rsOffer"><span class="rs-ico"><i class="fa-solid fa-life-ring"></i></span><span class="flex-1 min-w-0"><span class="block text-[14px] font-semibold text-white">Modo Rescate disponible</span><span class="block text-[12px] muted">${plural(risks.length, 'señal de riesgo', 'señales de riesgo')} · toca para ver</span></span><i class="fa-solid fa-chevron-right dim"></i></button>`;
+  }
+  const a = r.active, G = RS_GOALS[a.goal], k = calKey(), pct = rsProgress(a);
+  const work = rsWorkToday();
+  const rows = a.objs.map(o => {
+    const v = Math.min(rsVal(o, a), o.target), done = v >= o.target;
+    const p = Math.round(v / o.target * 100);
+    const today = !!(a.log[k] || {})[o.id];
+    const cnt = o.money ? `${clp(v)} / ${clp(o.target)}` : o.target === 1 ? (done ? 'Listo' : 'Pendiente') : `${v}/${o.target}`;
+    let btn = '';
+    if (o.type === 'daily' && !done) btn = (o.work && !work) ? `<span class="rs-btn off">Libre hoy</span>` : `<button class="rs-btn ${today ? 'on' : ''}" data-act="rsMark" data-id="${o.id}" aria-pressed="${today}">${today ? '<i class="fa-solid fa-check"></i> Hoy' : 'Hoy ✓'}</button>`;
+    else if (o.id === 'listas' && !done) btn = `<button class="rs-btn" data-act="tab" data-tab="finanzas">Ir</button>`;
+    else if (o.id === 'entreno' && !done) btn = `<button class="rs-btn" data-act="tab" data-tab="cuerpo">Ir</button>`;
+    else if (o.id === 'checkin' && !done) btn = `<button class="rs-btn" data-act="tab" data-tab="mente">Ir</button>`;
+    return `<div class="rs-obj ${done ? 'done' : ''}"><span class="rs-oi"><i class="fa-solid ${done ? 'fa-check' : RS_AREAS[o.area].icon}"></i></span>
+      <div class="flex-1 min-w-0"><p class="text-[13.5px] text-white leading-snug">${esc(o.text)}</p><div class="flex items-center gap-2 mt-1"><span class="bar flex-1"><i style="width:${p}%"></i></span><span class="text-[11.5px] muted num flex-none">${cnt}</span></div></div>${btn}</div>`;
+  }).join('');
+  return `<div class="card rs-card" id="rsCard">
+    <div class="flex items-start gap-3">
+      <span class="rs-ico"><i class="fa-solid ${G.icon}"></i></span>
+      <div class="flex-1 min-w-0"><p class="eyebrow rs-eb"><i class="fa-solid fa-lock"></i> Modo Rescate · día ${rsDays(a)}</p><p class="font-display font-bold text-white text-[17px] leading-tight mt-0.5">${esc(G.title)}</p></div>
+      <span class="rs-pct num">${pct}%</span>
+    </div>
+    <div class="space-y-2 mt-3">${rows}</div>
+    <p class="text-[11.5px] dim mt-3">Se apaga solo cuando completes todo. Cada objetivo marcado da el doble de XP.</p>
+  </div>`;
+}
+function rsPaintHoy() {
+  const v = $('#view-hoy'); if (!v) return;
+  let h = $('#rsHost');
+  const html = rsCardHTML();
+  if (!html) { if (h) h.remove(); return; }
+  if (!h) { h = document.createElement('div'); h.id = 'rsHost'; const hero = $('#hoyHero'); if (hero) hero.after(h); else v.prepend(h); }
+  h.innerHTML = html;
+}
+
+/* ---------- Mientras está activo: menos distracciones ---------- */
+function rsHide() {
+  const g = rsGoal();
+  if (g === 'crisis') return ['finanzas.boveda', 'finanzas.metas', 'progreso.temporada', 'agenda.pizarra', 'mente.laboratorio'];
+  if (g) return ['finanzas.boveda', 'progreso.temporada'];
+  return [];
+}
+const _rsSecOn = secOn;
+secOn = function (path) {
+  if (!_rsSecOn(path)) return false;
+  if (rsActive()) { const p = String(path); if (rsHide().some(h => p === h || p.startsWith(h + '.'))) return false; }
+  return true;
+};
+const _rsSectionsApply = sectionsApply;
+sectionsApply = function () {
+  _rsSectionsApply();
+  const on = rsActive();
+  document.body.classList.toggle('rescue-on', on);
+  if (on) rsHide().forEach(p => document.body.classList.add('off-' + p.replace('.', '-')));
+};
+/* En crisis, el ocio del mes baja al 40% y la bóveda y el fondo de ocio quedan en pausa: lo que sobra va a la deuda */
+const _rsLadderCfg = ladderCfg;
+ladderCfg = function () {
+  const c = _rsLadderCfg();
+  if (rsGoal() === 'crisis') return Object.assign({}, c, { ocioMonth: Math.max(0, Math.round(c.ocioMonth * 0.4 / 1000) * 1000), ocioFund: 0, vaultMonth: 0 });
+  return c;
+};
+const _rsDatedGoals = datedGoals;
+datedGoals = function () { return rsGoal() === 'crisis' ? [] : _rsDatedGoals(); };
+
+/* ---------- Resumen para Prisma ---------- */
+function rsSummaryText() {
+  const r = rsX();
+  if (r.active) {
+    const a = r.active;
+    const left = a.objs.filter(o => !rsDone(o, a));
+    return `Modo Rescate activo: «${RS_GOALS[a.goal].title}», día ${rsDays(a)}, ${rsProgress(a)}% listo. Te ${left.length === 1 ? 'falta' : 'faltan'}: ${left.map(o => o.text.toLowerCase() + (o.type === 'daily' ? ` (${rsVal(o, a)}/${o.target})` : '')).join('; ')}.`;
+  }
+  if (!r.watch) return 'La vigilancia del Modo Rescate está apagada. Puedes encenderla en Ajustes.';
+  const risks = rsRisks();
+  if (!risks.length) return 'Vigilancia encendida. Ahora no veo señales de riesgo. 👌';
+  return `Vigilancia encendida. Veo esto: ${risks.map(x => x.text).join(' ')}${rsQualifies(risks) ? ' Puedes activar el rescate desde la tarjeta en Hoy.' : ''}`;
+}
+if (typeof prismaHandle === 'function') {
+  const _rsPH = prismaHandle;
+  prismaHandle = function (raw) {
+    const q = String(raw || '').trim();
+    if (q && typeof prNorm === 'function' && /\b(modo )?rescate\b/.test(prNorm(q))) {
+      prUser(q);
+      const msg = rsSummaryText();
+      prOut(prBubble(esc(msg)), msg);
+      return;
+    }
+    return _rsPH(raw);
+  };
+}
+
+/* =========================================================
+   v10 · RECORDATORIOS DEL TRABAJO
+   Avisos que se pegan a cada turno (al empezar o al terminar).
+   Ejemplo: «Pedir mi pan» 10 minutos antes de terminar cada turno.
+   ========================================================= */
+function wrList() { return Array.isArray(state.workRem) ? state.workRem : (state.workRem = []); }
+const _rsDayPlanRaw = dayPlanRaw;
+dayPlanRaw = function (k = calKey()) {
+  const out = _rsDayPlanRaw(k);
+  try {
+    const list = wrList();
+    if (!list.length) return out;
+    const d = state.schedule.days[parseKey(k).getDay()];
+    if (!d || !d.work || !d.blocks.length) return out;
+    const ad = state.adone[k] || {}, X = dayX(k);
+    d.blocks.forEach((b, i) => {
+      const s = dayMin(hhmmToMin(b.s)); let e = dayMin(hhmmToMin(b.e)); if (e <= s) e += 1440;
+      list.forEach(r => {
+        const key = `wr:${r.id}:${i}`;
+        const t = (r.at === 'inicio' ? s : e) - (r.before || 0);
+        out.push({ key, kind: 'wrem', id: key, title: r.text, start: t, end: t + 5, done: !!ad[key], skipped: !!X.skip[key], checkable: true, xp: 4, sec: 'trabajo', dur: 5 });
+      });
+    });
+    out.sort((a, b) => (a.start == null) - (b.start == null) || (a.start || 0) - (b.start || 0));
+  } catch (e) { /* nada */ }
+  return out;
+};
+const _rsDayDo = dayDo;
+dayDo = function (key, el) {
+  if (String(key).startsWith('wr:')) {
+    const k = calKey();
+    state.adone[k] = state.adone[k] || {};
+    if (state.adone[k][key]) { delete state.adone[k][key]; loseXP(4); }
+    else { state.adone[k][key] = true; reward(4, 1); sound('check'); vibrate(10); }
+    save(); renderAll(); return;
+  }
+  return _rsDayDo(key, el);
+};
+function wrOpenAdd() {
+  openModal({
+    title: 'Recordatorio del trabajo',
+    html: `<p class="text-[13px] muted -mt-1">Aparece en tu día y te avisa en cada turno de trabajo.</p>
+      <input id="wrText" class="field" maxlength="50" placeholder="Ej: Pedir mi pan">
+      <div class="seg">${[['fin', 'Al terminar el turno'], ['inicio', 'Al empezar el turno']].map(([v, n], i) => `<button data-act="segPick" data-group="wrAt" data-val="${v}" aria-pressed="${i === 0}">${n}</button>`).join('')}</div>
+      <div class="seg">${[0, 5, 10, 15, 30].map(v => `<button data-act="segPick" data-group="wrBefore" data-val="${v}" aria-pressed="${v === 10}">${v ? v + ' min antes' : 'Justo'}</button>`).join('')}</div>
+      <p id="modalErr" class="text-[13px] text-rose-300" hidden></p>`,
+    actions: [{ label: 'Cancelar' }, { label: 'Guardar', kind: 'btn-primary', icon: 'fa-bell', onClick: () => {
+      const text = ($('#wrText').value || '').trim().slice(0, 50);
+      if (!text) return modalError('Escribe qué te recuerdo.');
+      wrList().push({ id: 'w' + uid(), text, at: segValue('wrAt') || 'fin', before: Number(segValue('wrBefore') || 0) });
+      save(); renderAll(); toast('Recordatorio guardado ✓', 'ok');
+    } }]
+  });
+}
+function wrLabel(r) { return `${r.at === 'inicio' ? 'Al empezar' : 'Al terminar'} cada turno${r.before ? `, ${r.before} min antes` : ''}`; }
+
+/* =========================================================
+   v10 · TEMA DEL MES (opcional, apagado por defecto)
+   ========================================================= */
+const MONTH_THEMES = {
+  1: { k: 'sol', name: 'Sol de enero', text: '#fcd34d', a: '#f59e0b', b: '#f97316', rgb: '245, 158, 11', on: '#1a1206' },
+  2: { k: 'mar', name: 'Mar', text: '#67e8f9', a: '#0891b2', b: '#0ea5e9', rgb: '14, 165, 233', on: '#ffffff' },
+  3: { k: 'otono', name: 'Otoño', text: '#fdba74', a: '#ea580c', b: '#c2410c', rgb: '234, 88, 12', on: '#ffffff' },
+  4: { k: 'hojas', name: 'Hojas secas', text: '#fcd34d', a: '#b45309', b: '#92400e', rgb: '180, 83, 9', on: '#ffffff' },
+  5: { k: 'niebla', name: 'Niebla', text: '#cbd5e1', a: '#64748b', b: '#475569', rgb: '100, 116, 139', on: '#ffffff' },
+  6: { k: 'invierno', name: 'Invierno', text: '#93c5fd', a: '#3b82f6', b: '#2563eb', rgb: '59, 130, 246', on: '#ffffff' },
+  7: { k: 'lavanda', name: 'Lavanda', text: '#c4b5fd', a: '#8b5cf6', b: '#7c3aed', rgb: '139, 92, 246', on: '#ffffff' },
+  8: { k: 'brote', name: 'Brote', text: '#86efac', a: '#16a34a', b: '#15803d', rgb: '34, 197, 94', on: '#ffffff' },
+  9: { k: 'primavera', name: 'Primavera', text: '#f9a8d4', a: '#ec4899', b: '#db2777', rgb: '236, 72, 153', on: '#ffffff' },
+  10: { k: 'jacaranda', name: 'Jacarandá', text: '#d8b4fe', a: '#a855f7', b: '#9333ea', rgb: '168, 85, 247', on: '#ffffff' },
+  11: { k: 'menta', name: 'Menta', text: '#5eead4', a: '#14b8a6', b: '#0d9488', rgb: '20, 184, 166', on: '#ffffff' },
+  12: { k: 'brasa', name: 'Brasa de medianoche', text: '#fca5a5', a: '#dc2626', b: '#991b1b', rgb: '220, 38, 38', on: '#ffffff', bg: { bg: '#0b0506', bg2: '#050203', pa: 'rgba(30, 13, 15, .92)', pb: 'rgba(20, 8, 10, .92)' } }
+};
+function monthTheme() { return MONTH_THEMES[new Date().getMonth() + 1]; }
+const _rsApplyLook = applyLook;
+applyLook = function () {
+  _rsApplyLook();
+  const r = document.documentElement;
+  if (!(state && state.look && state.look.monthly)) { delete r.dataset.mtheme; return; }
+  const t = monthTheme();
+  r.style.setProperty('--ac', t.text); r.style.setProperty('--ac-1', t.a); r.style.setProperty('--ac-2', t.b);
+  r.style.setProperty('--ac-rgb', t.rgb); r.style.setProperty('--ac-on', t.on);
+  if (t.bg && state.look.bg !== 'oled') {
+    r.style.setProperty('--bg', t.bg.bg); r.style.setProperty('--bg-2', t.bg.bg2);
+    r.style.setProperty('--panel-a', t.bg.pa); r.style.setProperty('--panel-b', t.bg.pb);
+    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', t.bg.bg);
+  }
+  r.dataset.mtheme = t.k;
+};
+
+/* ---------- Tarjeta en Ajustes ---------- */
+function rsSettingsHTML() {
+  const r = rsX(), a = r.active;
+  const t = monthTheme();
+  const wr = wrList();
+  return `<div class="card space-y-3" id="rsSettings">
+    <h2 class="eyebrow flex items-center gap-2"><i class="fa-solid fa-life-ring ac"></i> Modo Rescate</h2>
+    <div class="flex items-center justify-between gap-3"><div><p class="text-[14px] font-semibold text-white">Vigilar señales de riesgo</p><p class="text-[12px] muted">Mira Dinero, Hoy, Cuerpo, Mente y Casa. Si algo se complica, te ofrece activar el modo. Tú decides.</p></div>
+      <button class="switch" role="switch" data-act="rsWatch" aria-checked="${r.watch || !!a}" ${a ? 'aria-disabled="true"' : ''} aria-label="Vigilar señales de riesgo"></button></div>
+    ${a ? `<p class="text-[12.5px] rs-note"><i class="fa-solid fa-lock"></i> Activo: «${esc(RS_GOALS[a.goal].title)}», ${rsProgress(a)}% listo. Se apaga solo cuando cumplas la meta.</p>`
+      : r.watch ? `<button class="btn btn-ghost btn-sm w-full" data-act="rsOffer"><i class="fa-solid fa-magnifying-glass-chart"></i> Revisar ahora</button>` : ''}
+    ${r.history.length ? `<p class="text-[11.5px] dim">Metas cumplidas: ${r.history.filter(h => h.done).map(h => `${esc(RS_GOALS[h.goal].title)} (${h.days} días)`).join(' · ')}</p>` : ''}
+  </div>
+  <div class="card space-y-3" id="wrSettings">
+    <h2 class="eyebrow flex items-center gap-2"><i class="fa-solid fa-briefcase ac"></i> Recordatorios del trabajo</h2>
+    <p class="text-[12px] muted -mt-1">Se pegan a tus turnos: aparecen en tu día y te avisan.</p>
+    ${wr.map(x => `<div class="flex items-center gap-3"><div class="flex-1 min-w-0"><p class="text-[14px] text-white truncate">${esc(x.text)}</p><p class="text-[11.5px] muted">${esc(wrLabel(x))}</p></div><button class="icon-btn" data-act="wrDel" data-id="${esc(x.id)}" aria-label="Borrar"><i class="fa-solid fa-trash-can"></i></button></div>`).join('')}
+    <button class="btn btn-ghost btn-sm w-full" data-act="wrAdd"><i class="fa-solid fa-plus"></i> Agregar recordatorio</button>
+  </div>
+  <div class="card space-y-3" id="mtSettings">
+    <div class="flex items-center justify-between gap-3"><div><p class="text-[14px] font-semibold text-white">Tema del mes</p><p class="text-[12px] muted">Cambia los colores solo cada mes. Este mes: <b class="ac">${esc(t.name)}</b>.</p></div>
+      <button class="switch" role="switch" data-act="mtToggle" aria-checked="${!!state.look.monthly}" aria-label="Tema del mes"></button></div>
+  </div>`;
+}
+function rsPaintSettings() {
+  const host = $('#sectionsHost'); if (!host) return;
+  let h = $('#rsSetHost');
+  if (!h) { h = document.createElement('div'); h.id = 'rsSetHost'; h.className = 'space-y-4'; host.before(h); }
+  h.innerHTML = rsSettingsHTML();
+}
+
+/* ---------- Plan de entrenamiento en casa de 4 días (sirve para cualquier persona) ---------- */
+if (typeof GYM_TEMPLATES === 'object') {
+  const A = { title: 'Casa A · Empuje y pierna', items: [{ n: 'Flexiones', sets: 4, reps: '8-20', bw: true, note: 'Para 2 antes del fallo' }, { n: 'Sentadilla búlgara', sets: 3, reps: '10-12', bw: true, note: 'Pie de atrás en una silla, por pierna' }, { n: 'Fondos en silla', sets: 3, reps: '8-12', bw: true }, { n: 'Flexiones con pies elevados', sets: 3, reps: '8-12', bw: true }, { n: 'Plancha', sets: 3, reps: '30-45 s', bw: true }] };
+  const B = { title: 'Casa B · Tirón y pierna', items: [{ n: 'Remo con toalla en la puerta', sets: 4, reps: '12-15', bw: true, note: 'Puerta cerrada, tira el pecho hacia ella' }, { n: 'Remo bajo la mesa', sets: 3, reps: '8-12', bw: true, note: 'Solo si la mesa es firme' }, { n: 'Sentadilla lenta', sets: 3, reps: '15', bw: true, note: 'Baja en 3 segundos' }, { n: 'Puente de glúteo a una pierna', sets: 3, reps: '12', bw: true }, { n: 'Superman', sets: 3, reps: '12', bw: true }] };
+  GYM_TEMPLATES.casa4 = { name: 'Músculo en casa · 4 días', desc: 'Sáb, lun, mié y vie, 35 min. Sin equipo: toalla, silla y mochila.', days: { 6: A, 1: B, 3: JSON.parse(JSON.stringify(A)), 5: JSON.parse(JSON.stringify(B)) } };
+}
+
+/* ---------- Parches nuevos ---------- */
+if (typeof PATCH_HANDLERS === 'object') {
+  Object.assign(PATCH_HANDLERS, {
+    RECORDATORIO_TRABAJO(s, p) {
+      const arr = asList(p.datos, 'recordatorios');
+      if (!arr.length) throw new Error('RECORDATORIO_TRABAJO necesita "datos" con recordatorios.');
+      s.workRem = Array.isArray(s.workRem) ? s.workRem : [];
+      let n = 0;
+      arr.slice(0, 10).forEach(x => {
+        const text = str(pick(x, 'texto', 'nombre', 'titulo'), 50);
+        if (!text) return;
+        const at = String(pick(x, 'momento') || 'fin').toLowerCase().startsWith('ini') ? 'inicio' : 'fin';
+        const before = intIn(pick(x, 'antes', 'minutosAntes'), 0, 60, 10);
+        const ex = s.workRem.find(y => y.text.toLowerCase() === text.toLowerCase());
+        if (ex) Object.assign(ex, { at, before }); else { s.workRem.push({ id: 'w' + uid(), text, at, before }); n++; }
+      });
+      return `Trabajo: ${n} recordatorios nuevos.`;
+    },
+    RESCATE(s, p) {
+      const d = p.datos || {};
+      s.rescue = Object.assign({ watch: false, history: [], offer: {} }, s.rescue || {});
+      if (d.vigilar !== undefined) s.rescue.watch = !!d.vigilar;
+      if (d.temaDelMes !== undefined) s.look.monthly = !!d.temaDelMes;
+      return `Modo Rescate: vigilancia ${s.rescue.watch ? 'encendida' : 'apagada'}${d.temaDelMes !== undefined ? `, tema del mes ${s.look.monthly ? 'encendido' : 'apagado'}` : ''}.`;
+    },
+    ENTRENO_PLANTILLA(s, p) {
+      const k = String((p.datos || {}).plantilla || p.datos || '');
+      const t = GYM_TEMPLATES[k];
+      if (!t) throw new Error(`Plantilla no válida. Opciones: ${Object.keys(GYM_TEMPLATES).join(', ')}.`);
+      s.training.plan = { name: t.name, days: JSON.parse(JSON.stringify(t.days)), since: calKey(), reviewEvery: 28, tpl: k };
+      return `Entreno: «${t.name}».`;
+    }
+  });
+}
+
+/* ---------- Ganchos ---------- */
+function v10After() {
+  try {
+    if (!state) return;
+    rsX();
+    if (rsActive() && rsCheckFinish()) return;
+    if (ui.tab === 'hoy') { rsPaintHoy(); rsMaybeOffer(); }
+    if (ui.tab === 'sistema') rsPaintSettings();
+  } catch (e) { if (typeof errPush === 'function') errPush('v10: ' + e.message); }
+}
+const _rsV9After = v9After;
+v9After = function () { _rsV9After(); v10After(); };
+
+Object.assign(V5_ACTIONS, {
+  rsOffer: () => rsOpenOffer(null, true),
+  rsMark: el => rsMark(el.dataset.id),
+  rsWatch: () => {
+    const r = rsX();
+    if (r.active) return toast('El Modo Rescate está activo: se apaga solo al cumplir la meta.', 'info', 4000);
+    r.watch = !r.watch;
+    if (!r.watch) r.offer = {};
+    save(); renderAll();
+    toast(r.watch ? 'Vigilancia encendida. Te aviso si veo riesgo.' : 'Vigilancia apagada.', 'ok');
+  },
+  wrAdd: () => wrOpenAdd(),
+  wrDel: el => { state.workRem = wrList().filter(x => x.id !== el.dataset.id); save(); renderAll(); },
+  mtToggle: () => { state.look.monthly = !state.look.monthly; save(); renderAll(); toast(state.look.monthly ? `Tema del mes: ${monthTheme().name}` : 'Tema del mes apagado.', 'ok'); }
+});
+
+/* =========================================================
+   v10.1 · CRECER: plan de estudio diario (apagado por defecto)
+   10 min al día, un tema por día, mini prueba, logros visibles,
+   repaso el sábado, examen y resumen a fin de mes.
+   ========================================================= */
+const ST_THEMES = {
+  cultura: { name: 'Cultura general', icon: 'fa-earth-americas' },
+  lexico: { name: 'Buen hablar', icon: 'fa-comment-dots' },
+  casa: { name: 'Casa y reparaciones', icon: 'fa-screwdriver-wrench' },
+  dinero: { name: 'Dinero y vida práctica', icon: 'fa-coins' },
+  elegancia: { name: 'Elegancia y modales', icon: 'fa-user-tie' },
+  repaso: { name: 'Repaso de la semana', icon: 'fa-rotate' }
+};
+const ST_WEEK = { 1: 'cultura', 2: 'lexico', 3: 'casa', 4: 'dinero', 5: 'elegancia', 6: 'repaso' };
+const ST_LESSONS = [
+  /* ---------- Cultura general ---------- */
+  { id: 'c1', t: 'cultura', title: 'Los tres poderes del Estado', pts: ['<b>Ejecutivo:</b> gobierna y administra el país. Lo encabeza el presidente.', '<b>Legislativo:</b> hace y cambia las leyes. Es el Congreso.', '<b>Judicial:</b> aplica las leyes y resuelve conflictos. Son los tribunales.', 'Están separados para que nadie tenga todo el poder. La idea la popularizó el filósofo francés Montesquieu.'], hoy: 'Explícale a alguien, en una frase, qué hace cada poder.', mas: 'En Chile el Congreso tiene dos cámaras: Senado y Cámara de Diputadas y Diputados. En Venezuela la Asamblea Nacional tiene una sola.', q: [{ q: '¿Qué poder hace las leyes?', o: ['Ejecutivo', 'Legislativo', 'Judicial'], a: 1 }, { q: '¿Quién popularizó la separación de poderes?', o: ['Montesquieu', 'Napoleón', 'Aristóteles'], a: 0 }] },
+  { id: 'c2', t: 'cultura', title: 'El sistema solar', pts: ['Son 8 planetas. En orden desde el Sol: Mercurio, Venus, Tierra, Marte, Júpiter, Saturno, Urano y Neptuno.', 'Truco para el orden: «<b>Mi Vieja Tía Marta Jamás Supo Usar Nada</b>».', '<b>Júpiter</b> es el más grande. <b>Mercurio</b>, el más pequeño.', 'Desde 2006, Plutón es un «planeta enano».'], hoy: 'Recita el orden de los planetas con el truco, sin mirar.', mas: 'La luz del Sol tarda unos 8 minutos en llegar a la Tierra: cuando miras el Sol, lo ves como era hace 8 minutos.', q: [{ q: '¿Cuál es el planeta más grande?', o: ['Saturno', 'Júpiter', 'Neptuno'], a: 1 }, { q: '¿Qué planeta va después de la Tierra?', o: ['Venus', 'Júpiter', 'Marte'], a: 2 }] },
+  { id: 'c3', t: 'cultura', title: 'La Revolución Francesa', pts: ['Empezó en <b>1789</b> con la toma de la Bastilla, una cárcel de París, el 14 de julio.', 'Su lema: <b>«Libertad, igualdad, fraternidad»</b>.', 'Terminó con la monarquía absoluta: el poder del rey dejó de ser total.', 'Produjo la Declaración de los Derechos del Hombre y del Ciudadano, base de muchas constituciones.'], hoy: 'Usa el dato del 14 de julio en una conversación o cuéntaselo a alguien.', mas: 'Sus ideas inspiraron las independencias de América Latina pocos años después.', q: [{ q: '¿En qué año empezó la Revolución Francesa?', o: ['1789', '1810', '1492'], a: 0 }, { q: '¿Cuál era su lema?', o: ['Orden y progreso', 'Libertad, igualdad, fraternidad', 'Dios, patria y rey'], a: 1 }] },
+  { id: 'c4', t: 'cultura', title: 'Las independencias de Sudamérica', pts: ['<b>Simón Bolívar</b> lideró la independencia de Venezuela, Colombia, Ecuador, Perú y Bolivia.', '<b>José de San Martín</b> lideró la de Argentina y, junto a <b>Bernardo O\'Higgins</b>, la de Chile. Luego siguió a Perú.', 'Venezuela firmó su Acta de Independencia el <b>5 de julio de 1811</b>.', 'En Chile, el <b>18 de septiembre</b> recuerda la Primera Junta de Gobierno de 1810. La independencia se proclamó en 1818.'], hoy: 'Busca en el mapa los 5 países que liberó Bolívar.', mas: 'Bolívar soñaba con unir esos países en uno solo: la Gran Colombia, que duró de 1819 a 1831.', q: [{ q: '¿Qué se recuerda el 18 de septiembre en Chile?', o: ['La Primera Junta de Gobierno (1810)', 'El fin de la guerra', 'La llegada de Colón'], a: 0 }, { q: '¿Quién lideró con O\'Higgins la independencia de Chile?', o: ['Bolívar', 'San Martín', 'Sucre'], a: 1 }] },
+  /* ---------- Buen hablar ---------- */
+  { id: 'l1', t: 'lexico', title: '5 palabras para hablar con seguridad', pts: ['<b>Pertinente:</b> que viene al caso. «Tu pregunta es pertinente».', '<b>Eficaz:</b> que logra lo que busca. «Fue una solución eficaz».', '<b>Asertivo:</b> que dice lo que piensa con respeto. «Fue asertivo con su jefe».', '<b>Concreto:</b> preciso, sin rodeos. «Seamos concretos».', '<b>Priorizar:</b> poner primero lo más importante. «Hoy priorizo pagar la cuenta».'], hoy: 'Usa 2 de estas palabras hoy en el trabajo.', mas: 'Una palabra nueva se aprende de verdad cuando la usas 3 veces en días distintos.', q: [{ q: '«Asertivo» significa…', o: ['Que siempre tiene la razón', 'Que dice lo que piensa con respeto', 'Que habla mucho'], a: 1 }, { q: 'Algo «eficaz» es algo que…', o: ['Logra lo que busca', 'Es barato', 'Es rápido'], a: 0 }] },
+  { id: 'l2', t: 'lexico', title: '5 palabras que suenan a persona preparada', pts: ['<b>Meticuloso:</b> que cuida cada detalle.', '<b>Resiliente:</b> que se recupera de los golpes y sigue.', '<b>Coherente:</b> que hace lo que dice.', '<b>Ameno:</b> agradable, que se disfruta. «Una charla amena».', '<b>Ecuánime:</b> que mantiene la calma y juzga con justicia.'], hoy: 'Describe a alguien que admiras usando 2 de estas palabras.', mas: '«Resiliencia» viene del latín resilire: volver a saltar, rebotar.', q: [{ q: 'Una persona «coherente» es la que…', o: ['Habla bonito', 'Hace lo que dice', 'Nunca se enoja'], a: 1 }, { q: '«Ecuánime» significa…', o: ['Que mantiene la calma y es justo', 'Que es muy rápido', 'Que es tímido'], a: 0 }] },
+  { id: 'l3', t: 'lexico', title: 'Errores comunes que conviene evitar', pts: ['<b>«Hubieron problemas»</b> → <b>«Hubo problemas»</b>. «Haber», cuando indica que algo existe, va siempre en singular.', '<b>«Haiga»</b> → <b>«haya»</b>.', '<b>«Más mejor»</b> → <b>«mejor»</b>. Ya es comparativo.', '<b>«Dijistes»</b> → <b>«dijiste»</b>. Sin la s final.', '<b>«A ver»</b> es para mirar o probar. <b>«Haber»</b> es el verbo: «Va a haber comida».'], hoy: 'Fíjate si alguien comete uno de estos errores. No lo corrijas: solo nótalo.', mas: 'Lo mismo pasa con «había»: «Había muchas personas», nunca «habían».', q: [{ q: '¿Cuál es correcta?', o: ['Hubieron muchas personas', 'Hubo muchas personas', 'Habieron muchas personas'], a: 1 }, { q: '¿Cuál es correcta?', o: ['Ojalá que haya tiempo', 'Ojalá que haiga tiempo', 'Ojalá que hay tiempo'], a: 0 }] },
+  { id: 'l4', t: 'lexico', title: 'Hablar sin muletillas', pts: ['Las muletillas («o sea», «eh», «tipo», «cachai») salen cuando la mente busca la siguiente idea.', 'Truco: en vez de llenar el silencio, haz una <b>pausa corta</b>. Se ve más seguro.', 'Frases que ordenan lo que dices: <b>«Primero…, después…, por último…»</b>.', 'Para no estar de acuerdo sin pelear: <b>«Entiendo tu punto, y yo lo veo así…»</b>.'], hoy: 'Graba un audio de 30 segundos contando tu día y cuenta tus muletillas.', mas: 'Conectores útiles: «sin embargo» (contraste), «por lo tanto» (consecuencia), «en cambio» (diferencia).', q: [{ q: '¿Qué conviene hacer en vez de una muletilla?', o: ['Hablar más rápido', 'Hacer una pausa corta', 'Repetir la última palabra'], a: 1 }, { q: '«Por lo tanto» sirve para indicar…', o: ['Una consecuencia', 'Un contraste', 'Una pregunta'], a: 0 }] },
+  /* ---------- Casa y reparaciones ---------- */
+  { id: 'h1', t: 'casa', title: 'Destapar un lavaplatos o lavamanos', pts: ['1. Echa <b>agua caliente</b> (no hirviendo: puede dañar los tubos de plástico).', '2. Si sigue lento: media taza de <b>bicarbonato</b> y luego una taza de <b>vinagre</b>. Espera 15 minutos y echa agua caliente.', '3. Si no pasa: usa el <b>sopapo</b> (destapador de goma). Tapa el agujero del rebalse con un paño húmedo para que haga fuerza.', '4. Último paso: pon un balde debajo y desarma el <b>sifón</b>, la curva del tubo bajo el lavamanos. Ahí se junta la basura.'], hoy: 'Mira debajo de tu lavaplatos y encuentra el sifón.', mas: '⚠️ Nunca mezcles <b>cloro</b> con vinagre, amoníaco u otros limpiadores: sueltan gases tóxicos.', q: [{ q: '¿Qué nunca debes mezclar con cloro?', o: ['Agua', 'Vinagre o amoníaco', 'Jabón de manos'], a: 1 }, { q: '¿Qué es el sifón?', o: ['La llave del agua', 'La curva del tubo bajo el lavamanos', 'El tapón de goma'], a: 1 }] },
+  { id: 'h2', t: 'casa', title: 'Cuando se corta la luz en una parte de la casa', pts: ['Ve al <b>tablero eléctrico</b>: la caja con interruptores (los «automáticos»).', 'Busca el que está <b>abajo</b> o en otra posición que los demás.', 'Desenchufa lo que estabas usando y <b>súbelo</b>.', 'Si vuelve a saltar, <b>no lo fuerces</b>: hay un aparato o un cable con falla. Desenchufa todo y prueba uno por uno, o llama a un electricista.'], hoy: 'Encuentra el tablero de tu casa y mira qué dice cada automático.', mas: 'El <b>diferencial</b> es el que tiene un botón de prueba «T». Te protege de descargas. Apriétalo una vez al mes: debe saltar.', q: [{ q: 'Si el automático vuelve a saltar apenas lo subes…', o: ['Lo subes con más fuerza', 'Hay una falla: no lo fuerces', 'Lo dejas subido con cinta'], a: 1 }, { q: '¿Para qué sirve el diferencial?', o: ['Para protegerte de descargas', 'Para ahorrar luz', 'Para encender las luces'], a: 0 }] },
+  { id: 'h3', t: 'casa', title: 'El WC que no para de correr agua', pts: ['El problema casi siempre está en el <b>estanque</b>, la caja de atrás.', 'Causa 1: el <b>flotador</b> está muy alto y el agua se va por el rebalse. Bájalo un poco.', 'Causa 2: la <b>goma</b> del fondo está gastada y deja pasar agua. Cambiarla es barato y fácil.', 'Prueba: echa unas gotas de colorante en el estanque. Si en 15 minutos aparece color en la taza sin tirar la cadena, la goma filtra.'], hoy: 'Abre la tapa del estanque y encuentra el flotador y la goma.', mas: 'Antes de cualquier arreglo, cierra la <b>llave de paso</b>: la pequeña llave en la pared, detrás del WC.', q: [{ q: '¿Qué haces primero antes de arreglar el WC?', o: ['Tirar la cadena', 'Cerrar la llave de paso', 'Llamar al dueño'], a: 1 }, { q: 'Si aparece colorante en la taza sin tirar la cadena…', o: ['La goma filtra', 'Todo está bien', 'Falta agua'], a: 0 }] },
+  { id: 'h4', t: 'casa', title: 'Limpiar como profesional', pts: ['<b>De arriba hacia abajo:</b> primero repisas, al final el piso. El polvo cae.', '<b>De seco a húmedo:</b> primero barrer o sacudir, después trapear.', '<b>Deja actuar el producto</b> 2 a 5 minutos antes de pasar el paño. Así limpia de verdad.', 'Ropa: lee la etiqueta, separa blancos y colores, y usa agua fría. Cuida la ropa y ahorra luz.'], hoy: 'Limpia una sola superficie siguiendo las reglas: arriba a abajo, seco a húmedo.', mas: 'En el baño, termina en la puerta para no pisar lo limpio.', q: [{ q: '¿En qué orden se limpia?', o: ['Piso primero, repisas después', 'De arriba hacia abajo', 'Da lo mismo'], a: 1 }, { q: '¿Qué va primero?', o: ['Trapear', 'Barrer', 'Encerar'], a: 1 }] },
+  /* ---------- Dinero y vida práctica ---------- */
+  { id: 'd1', t: 'dinero', title: 'El fondo de emergencia', pts: ['Es plata <b>solo para imprevistos</b>: un remedio, una reparación, una semana sin trabajo.', 'Primera meta: un monto pequeño, por ejemplo <b>50 mil</b>.', 'Después: un mes de gastos. Más adelante, tres meses.', 'Guárdalo <b>separado</b> de la plata del día a día, para no tocarlo.'], hoy: 'Decide dónde vas a guardar tu fondo de emergencia.', mas: 'Sin fondo, cada imprevisto se vuelve deuda. Con fondo, cada imprevisto es solo un mal día.', q: [{ q: '¿Para qué es el fondo de emergencia?', o: ['Para salir el fin de semana', 'Solo para imprevistos', 'Para comprar ropa'], a: 1 }, { q: '¿Dónde conviene guardarlo?', o: ['Separado de la plata diaria', 'En la billetera', 'Junto al sueldo'], a: 0 }] },
+  { id: 'd2', t: 'dinero', title: 'Cómo funcionan las deudas', pts: ['El <b>interés</b> es lo que pagas por usar plata prestada.', 'Pagar solo el <b>mínimo</b> de una tarjeta alarga la deuda por años y terminas pagando mucho más.', '<b>Bola de nieve:</b> pagas primero la deuda más chica. Te motiva ver una deuda cerrada.', '<b>Avalancha:</b> pagas primero la de mayor interés. Así ahorras más plata.'], hoy: 'Anota qué interés cobra cada una de tus deudas.', mas: 'En ambos métodos pagas el mínimo en todas y lo extra va a una sola. Cuando la cierras, esa cuota pasa a la siguiente.', q: [{ q: '¿Qué pasa si pagas solo el mínimo?', o: ['La deuda se cierra rápido', 'Pagas mucho más interés y tardas más', 'No pasa nada'], a: 1 }, { q: 'El método «bola de nieve» paga primero…', o: ['La deuda más chica', 'La de mayor interés', 'La más antigua'], a: 0 }] },
+  { id: 'd3', t: 'dinero', title: 'Comprar inteligente', pts: ['Compara el <b>precio por kilo o por litro</b>, no el precio del envase.', 'Ejemplo: 1 kg a $2.000 vs. 500 g a $1.200. El de 500 g sale a <b>$2.400 el kilo</b>: es más caro.', 'Las <b>marcas propias</b> del supermercado suelen ser iguales y más baratas.', 'Ve con <b>lista</b> y sin hambre: con hambre compras más.'], hoy: 'En tu próxima compra, mira el precio por kilo en la etiqueta del estante.', mas: 'Muchas etiquetas ya dicen el «precio por unidad de medida» en letra chica.', q: [{ q: '¿Qué conviene comparar?', o: ['El tamaño del envase', 'El precio por kilo o litro', 'La marca'], a: 1 }, { q: '500 g a $1.200 equivale a…', o: ['$2.400 el kilo', '$1.200 el kilo', '$600 el kilo'], a: 0 }] },
+  { id: 'd4', t: 'dinero', title: 'Págate primero', pts: ['Cuando llega el sueldo, lo primero es <b>pagar, comprar y apartar</b>. Lo que sobra es para gastar.', 'Gastos <b>fijos</b>: los mismos cada mes (arriendo, plan del teléfono).', 'Gastos <b>variables</b>: cambian (comida, salidas). Ahí está el ahorro.', 'Antes de una compra que no planeaste, <b>espera un día</b>. La mayoría de las ganas se pasan.'], hoy: 'Piensa en una compra que quieres hacer y espera un día antes de decidir.', mas: 'Pequeño y constante gana a grande y a veces: 5 mil cada semana son 260 mil al año.', q: [{ q: '¿Qué va primero cuando llega el sueldo?', o: ['Las salidas', 'Pagar, comprar y apartar', 'Los antojos'], a: 1 }, { q: 'El arriendo es un gasto…', o: ['Fijo', 'Variable', 'Opcional'], a: 0 }] },
+  /* ---------- Elegancia y modales ---------- */
+  { id: 'e1', t: 'elegancia', title: 'Primera impresión', pts: ['Llega <b>10 minutos antes</b>. La puntualidad es la elegancia más barata.', 'Saludo: apretón de manos <b>firme y breve</b>, mirando a los ojos.', 'Preséntate con <b>nombre y apellido</b>.', 'Cuando alguien te habla, <b>guarda el teléfono</b>.'], hoy: 'Saluda a alguien mirándolo a los ojos y diciendo su nombre.', mas: 'La gente recuerda más cómo la hiciste sentir que lo que dijiste.', q: [{ q: '¿Cómo es un buen apretón de manos?', o: ['Flojo y largo', 'Firme y breve, mirando a los ojos', 'Muy fuerte'], a: 1 }, { q: '¿Cuánto antes conviene llegar?', o: ['10 minutos', 'Justo a la hora', '1 hora'], a: 0 }] },
+  { id: 'e2', t: 'elegancia', title: 'Modales en la mesa', pts: ['Los cubiertos se usan <b>de afuera hacia adentro</b>, un juego por plato.', 'La <b>servilleta</b> va sobre las piernas.', 'Espera a que todos estén servidos para empezar.', 'No hables con la boca llena. Al terminar, deja los cubiertos <b>juntos</b> sobre el plato.'], hoy: 'En tu próxima comida, pon la servilleta en las piernas y come sin el teléfono.', mas: 'Cubiertos cruzados o separados en el plato indican que aún no terminas.', q: [{ q: '¿En qué orden se usan los cubiertos?', o: ['De adentro hacia afuera', 'De afuera hacia adentro', 'Da lo mismo'], a: 1 }, { q: 'Cubiertos juntos sobre el plato indican que…', o: ['Terminaste', 'Quieres más', 'Estás en pausa'], a: 0 }] },
+  { id: 'e3', t: 'elegancia', title: 'Verse elegante sin gastar', pts: ['La <b>talla correcta</b> importa más que la marca.', 'Ropa <b>limpia y planchada</b> y zapatos limpios se notan antes que nada.', 'Colores fáciles de combinar: <b>azul marino, gris, blanco y negro</b>.', 'El cinturón, del mismo tono que los zapatos.'], hoy: 'Deja lista y planchada la ropa de mañana.', mas: 'Un buen corte de pelo y las uñas cortas y limpias suman más que una prenda cara.', q: [{ q: '¿Qué importa más?', o: ['La marca', 'La talla correcta', 'El precio'], a: 1 }, { q: 'El cinturón combina mejor con…', o: ['Los zapatos', 'La camisa', 'El reloj'], a: 0 }] },
+  { id: 'e4', t: 'elegancia', title: 'Conversar con elegancia', pts: ['<b>Escucha</b> más de lo que hablas.', 'Recuerda los nombres y úsalos: «Gracias, Carla».', 'Haz <b>preguntas abiertas</b>: «¿Cómo llegaste a eso?» en vez de «¿Te gusta?».', 'Con alguien que recién conoces, evita política, religión y el dinero de los demás.'], hoy: 'En una conversación, haz 2 preguntas abiertas y escucha sin interrumpir.', mas: 'Repetir con tus palabras lo que te dijeron («O sea que…») muestra que escuchaste.', q: [{ q: '¿Cuál es una pregunta abierta?', o: ['¿Te gustó?', '¿Cómo llegaste a eso?', '¿Fuiste ayer?'], a: 1 }, { q: '¿Qué tema conviene evitar con alguien que recién conoces?', o: ['La política', 'El clima', 'La comida'], a: 0 }] }
+];
+const ST_BADGES = [1, 5, 10, 20, 40, 60, 100];
+
+/* ---------- Estado ---------- */
+function stX() {
+  const s = state.study = (state.study && typeof state.study === 'object') ? state.study : {};
+  if (typeof s.on !== 'boolean') s.on = false;
+  if (!s.at) s.at = '15:30';
+  if (![10, 15, 20].includes(s.mins)) s.mins = 10;
+  ['done', 'days', 'exams'].forEach(k => { if (!s[k] || typeof s[k] !== 'object') s[k] = {}; });
+  return s;
+}
+function stOn() { return !!(state && state.study && state.study.on); }
+function stLesson(id) { return ST_LESSONS.find(l => l.id === id); }
+function stThemeOf(k) { return ST_WEEK[parseKey(k).getDay()] || null; }
+function stNext(theme) {
+  const s = stX(), list = ST_LESSONS.filter(l => l.t === theme);
+  return list.find(l => !s.done[l.id]) || list.slice().sort((a, b) => (s.done[a.id].day > s.done[b.id].day ? 1 : -1))[0];
+}
+function stMonthDays(mk) { return Object.keys(stX().days).filter(d => d.slice(0, 7) === mk); }
+function stMonthLessons(mk) { const s = stX(); return Object.keys(s.done).filter(id => (s.done[id].day || '').slice(0, 7) === mk && stLesson(id)); }
+function stStreak() {
+  const s = stX(); let n = 0, k = calKey();
+  if (!s.days[k]) k = addDays(k, -1);
+  for (let i = 0; i < 400; i++) {
+    const wd = parseKey(k).getDay();
+    if (s.days[k]) n++;
+    else if (wd !== 0) break; /* el domingo es descanso: no corta la racha */
+    k = addDays(k, -1);
+  }
+  return n;
+}
+function stMonthGoal(mk) {
+  /* días de estudio programados en el mes (lunes a sábado) */
+  const [y, m] = mk.split('-').map(Number); const last = new Date(y, m, 0).getDate(); let n = 0;
+  for (let d = 1; d <= last; d++) if (new Date(y, m - 1, d).getDay() !== 0) n++;
+  return n;
+}
+function stElapsed(mk) { const [y, m] = mk.split('-').map(Number); const today = new Date().getDate(); let n = 0; for (let d = 1; d <= today; d++) if (new Date(y, m - 1, d).getDay() !== 0) n++; return n; }
+function stExamOpen() { const d = new Date(); const last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); return d.getDate() >= last - 3 && stMonthLessons(calKey().slice(0, 7)).length >= 2; }
+function stWords() { return Object.keys(stX().done).filter(id => id === 'l1' || id === 'l2').length * 5; }
+
+/* ---------- Ítem en el día ---------- */
+const _stDayPlanRaw = dayPlanRaw;
+dayPlanRaw = function (k = calKey()) {
+  const out = _stDayPlanRaw(k);
+  try {
+    if (!stOn()) return out;
+    const th = stThemeOf(k); if (!th) return out;
+    const s = stX(), key = 'st:' + k, X = dayX(k);
+    const t = dayMin(hhmmToMin(s.at));
+    out.push({ key, kind: 'study', id: key, title: `${s.mins} min · ${ST_THEMES[th].name}`, start: t, end: t + s.mins, done: !!s.days[k], skipped: !!X.skip[key], checkable: true, xp: 15, sec: 'crecer', dur: s.mins });
+    out.sort((a, b) => (a.start == null) - (b.start == null) || (a.start || 0) - (b.start || 0));
+  } catch (e) { /* nada */ }
+  return out;
+};
+const _stDayDo = dayDo;
+dayDo = function (key, el) {
+  if (String(key).startsWith('st:')) { if (stX().days[calKey()]) return toast('Ya estudiaste hoy ✓', 'ok'); return stOpenToday(); }
+  return _stDayDo(key, el);
+};
+
+/* ---------- Lección ---------- */
+function stOpenToday() {
+  const k = calKey(), th = stThemeOf(k);
+  if (!th) return stPickTheme();
+  if (th === 'repaso') return stOpenReview();
+  stOpenLesson(stNext(th));
+}
+function stPickTheme() {
+  openModal({ title: 'Hoy es descanso', html: `<p class="text-[14px] muted -mt-1">El domingo no hay lección. Si igual quieres adelantar, elige un tema:</p>
+    <div class="grid gap-2">${['cultura', 'lexico', 'casa', 'dinero', 'elegancia'].map(t => `<button class="btn btn-ghost w-full" data-act="stTheme" data-t="${t}"><i class="fa-solid ${ST_THEMES[t].icon}"></i> ${ST_THEMES[t].name}</button>`).join('')}</div>`, actions: [{ label: 'Descansar' }] });
+}
+function stOpenLesson(l) {
+  if (!l) return;
+  const s = stX(), T = ST_THEMES[l.t];
+  openModal({
+    title: T.name,
+    html: `<p class="font-display font-bold text-white text-[19px] leading-tight -mt-1">${esc(l.title)}</p>
+      <ul class="st-pts">${l.pts.map(p => `<li>${p}</li>`).join('')}</ul>
+      ${s.mins >= 15 ? `<div class="st-box"><p class="eyebrow">Para profundizar</p><p class="text-[13.5px] mt-1">${l.mas}</p></div>` : ''}
+      <div class="st-box st-hoy"><p class="eyebrow"><i class="fa-solid fa-bolt"></i> Úsalo hoy</p><p class="text-[13.5px] mt-1">${esc(l.hoy)}</p></div>`,
+    actions: [{ label: 'Después' }, { label: 'Ya lo leí: prueba', kind: 'btn-primary', icon: 'fa-pen', onClick: () => { stOpenQuiz([l], 'lesson'); return false; } }]
+  });
+}
+function stQuizHTML(items) {
+  return items.map((it, i) => `<div class="st-q"><p class="text-[14px] text-white font-semibold">${i + 1}. ${esc(it.q.q)}</p>
+    <div class="grid gap-1.5 mt-2">${it.q.o.map((o, j) => `<button class="st-opt" data-act="segPick" data-group="stq${i}" data-val="${j}" aria-pressed="false">${esc(o)}</button>`).join('')}</div></div>`).join('');
+}
+function stOpenQuiz(lessons, mode, items) {
+  items = items || lessons.flatMap(l => l.q.map(q => ({ l, q })));
+  openModal({
+    title: mode === 'exam' ? 'Examen del mes' : mode === 'review' ? 'Repaso de la semana' : 'Mini prueba',
+    html: `${mode === 'exam' ? `<p class="text-[13px] muted -mt-1">${plural(items.length, 'pregunta', 'preguntas')} de lo que estudiaste este mes. Sin presión: es para ver dónde estás.</p>` : ''}
+      ${stQuizHTML(items)}<p id="modalErr" class="text-[13px] text-rose-300" hidden></p>`,
+    actions: [{ label: 'Revisar', kind: 'btn-primary', icon: 'fa-check', onClick: () => {
+      const ans = items.map((_, i) => segValue('stq' + i));
+      if (ans.some(a => a == null)) return modalError('Responde todas las preguntas.');
+      stFinish(mode, lessons, items, ans.map(Number));
+      return false;
+    } }]
+  });
+}
+function stFinish(mode, lessons, items, ans) {
+  const s = stX(), k = calKey(), mk = k.slice(0, 7);
+  const ok = items.filter((it, i) => ans[i] === it.q.a).length;
+  const before = Object.keys(s.done).length;
+  if (mode === 'lesson') { const l = lessons[0]; s.done[l.id] = { day: k, ok, total: items.length }; }
+  if (mode !== 'exam' && !s.days[k]) s.days[k] = mode === 'review' ? 'repaso' : lessons[0].id;
+  let examRes = null;
+  if (mode === 'exam') {
+    const failed = [...new Set(items.filter((it, i) => ans[i] !== it.q.a).map(it => it.l.id))];
+    examRes = s.exams[mk] = { score: ok, total: items.length, ts: Date.now(), failed };
+  }
+  reward(mode === 'exam' ? 60 : 15 + ok * 5, mode === 'exam' ? 20 : 4);
+  sound('finish'); vibrate([30, 30, 60]);
+  stMaybeLevelUp();
+  save(); renderAll();
+  const after = Object.keys(s.done).length;
+  const badge = ST_BADGES.find(b => before < b && after >= b);
+  const fb = items.map((it, i) => `<div class="st-fb ${ans[i] === it.q.a ? 'ok' : 'bad'}"><i class="fa-solid ${ans[i] === it.q.a ? 'fa-check' : 'fa-xmark'}"></i><span>${esc(it.q.q)} <b>${esc(it.q.o[it.q.a])}</b></span></div>`).join('');
+  if (mode === 'exam') return stOpenSummary(mk, fb);
+  const monthN = stMonthDays(mk).length;
+  openModal({
+    title: ok === items.length ? '¡Perfecto! 🎯' : 'Lección hecha ✓',
+    html: `<div class="st-win"><span class="num">${monthN}</span><span>${monthN === 1 ? 'día de estudio' : 'días de estudio'} este mes · racha de ${stStreak()}</span></div>
+      ${badge ? `<div class="st-badge"><i class="fa-solid fa-medal"></i> Logro nuevo: ${plural(badge, 'lección aprendida', 'lecciones aprendidas')}</div>` : ''}
+      <div class="space-y-1.5">${fb}</div>`,
+    actions: [{ label: 'Listo', kind: 'btn-primary', icon: 'fa-check' }]
+  });
+  if (badge) celebrate('big');
+}
+function stOpenReview() {
+  const s = stX(), k = calKey();
+  let ids = Object.keys(s.done).filter(id => s.done[id].day >= addDays(k, -7) && stLesson(id));
+  if (ids.length < 2) ids = Object.keys(s.done).filter(stLesson);
+  if (!ids.length) { const l = stNext('cultura'); return stOpenLesson(l); }
+  const items = ids.flatMap(id => stLesson(id).q.map(q => ({ l: stLesson(id), q }))).sort(() => Math.random() - .5).slice(0, 4);
+  stOpenQuiz(ids.map(stLesson), 'review', items);
+}
+function stOpenExam() {
+  const mk = calKey().slice(0, 7);
+  const ids = stMonthLessons(mk);
+  if (!ids.length) return toast('Aún no hay lecciones este mes para el examen.', 'info');
+  const items = ids.flatMap(id => stLesson(id).q.map(q => ({ l: stLesson(id), q }))).sort(() => Math.random() - .5).slice(0, 10);
+  stOpenQuiz(ids.map(stLesson), 'exam', items);
+}
+function stOpenSummary(mk, fb) {
+  const s = stX(), ex = s.exams[mk];
+  const ids = stMonthLessons(mk), done = stMonthDays(mk).length, goal = mk === calKey().slice(0, 7) ? stElapsed(mk) : stMonthGoal(mk);
+  const byTheme = {}; ids.forEach(id => { const l = stLesson(id); (byTheme[l.t] = byTheme[l.t] || []).push(l.title); });
+  const missing = ['cultura', 'lexico', 'casa', 'dinero', 'elegancia'].filter(t => !byTheme[t]);
+  const repasar = ex ? (ex.failed || []).map(stLesson).filter(Boolean) : [];
+  openModal({
+    title: `Resumen de ${MESES[Number(mk.slice(5)) - 1]}`,
+    html: `${ex ? `<div class="st-win"><span class="num">${ex.score}/${ex.total}</span><span>en el examen del mes</span></div>` : ''}
+      <p class="eyebrow">Lo que lograste</p>
+      <p class="text-[13.5px]">${plural(done, 'día', 'días')} de estudio de ${goal} posibles hasta hoy · ${plural(ids.length, 'lección', 'lecciones')}${stWords() ? ` · ${stWords()} palabras nuevas` : ''}</p>
+      ${Object.keys(byTheme).map(t => `<p class="text-[12.5px] muted"><i class="fa-solid ${ST_THEMES[t].icon} ac"></i> ${byTheme[t].map(esc).join(' · ')}</p>`).join('')}
+      <p class="eyebrow mt-2">Lo que te faltó</p>
+      <p class="text-[13px] muted">${goal - done > 0 ? `${plural(goal - done, 'día', 'días')} sin estudiar.` : '¡Ningún día perdido!'}${missing.length ? ` Temas sin tocar: ${missing.map(t => ST_THEMES[t].name).join(', ')}.` : ''}</p>
+      ${repasar.length ? `<p class="text-[13px] muted">Para repasar: ${repasar.map(l => esc(l.title)).join(' · ')}.</p>` : ''}
+      ${fb ? `<div class="space-y-1.5 mt-2">${fb}</div>` : ''}`,
+    actions: [{ label: 'Listo', kind: 'btn-primary', icon: 'fa-check' }]
+  });
+  if (ex && ex.score / ex.total >= .7) celebrate('big');
+}
+function stMaybeLevelUp() {
+  /* Sube de 10 a 15 minutos (y luego a 20) cuando llevas 2 semanas constantes */
+  const s = stX(); if (s.mins >= 20) return;
+  let n = 0; for (let i = 0; i < 14; i++) if (s.days[addDays(calKey(), -i)]) n++;
+  if (n >= 11 && (!s.upAt || Date.now() - s.upAt > 14 * 86400e3)) {
+    s.mins += 5; s.upAt = Date.now();
+    setTimeout(() => toast(`Subiste de nivel: ahora son ${s.mins} minutos al día, con «Para profundizar». 📈`, 'ok', 5500), 1800);
+  }
+}
+
+/* ---------- Tarjeta en Hoy ---------- */
+function stCardHTML() {
+  if (!stOn()) return '';
+  const s = stX(), k = calKey(), mk = k.slice(0, 7), th = stThemeOf(k);
+  const n = stMonthDays(mk).length, goal = stMonthGoal(mk), pct = Math.min(100, Math.round(n / goal * 100));
+  const doneToday = !!s.days[k];
+  const lesson = th && th !== 'repaso' ? stNext(th) : null;
+  const exam = stExamOpen() && !s.exams[mk];
+  const sub = doneToday ? `Hoy listo ✓ · ${esc(stLesson(s.days[k]) ? stLesson(s.days[k]).title : 'Repaso')}` : th ? `${s.mins} min · ${esc(lesson ? lesson.title : ST_THEMES[th].name)}` : 'Domingo: descanso';
+  return `<div class="card st-card">
+    <div class="flex items-center gap-3">
+      <span class="st-ico"><i class="fa-solid ${th ? ST_THEMES[th].icon : 'fa-mug-hot'}"></i></span>
+      <div class="flex-1 min-w-0"><p class="eyebrow">Crecer · ${th ? ST_THEMES[th].name : 'descanso'}</p><p class="text-[14px] text-white font-semibold truncate mt-0.5">${sub}</p></div>
+      ${!doneToday && th ? `<button class="btn btn-primary btn-sm" data-act="stOpen">Estudiar</button>` : ''}
+    </div>
+    <div class="st-stats"><div><b class="num">${n}</b><span>días este mes</span></div><div><b class="num">${stStreak()}</b><span>racha</span></div><div><b class="num">${Object.keys(s.done).length}</b><span>lecciones</span></div></div>
+    <div class="flex items-center gap-2 mt-2"><span class="bar flex-1"><i style="width:${pct}%"></i></span><span class="text-[11.5px] muted num">${n}/${goal}</span></div>
+    ${exam ? `<button class="btn btn-ghost btn-sm w-full mt-3" data-act="stExam"><i class="fa-solid fa-graduation-cap"></i> Examen del mes disponible</button>` : s.exams[mk] ? `<button class="btn btn-ghost btn-sm w-full mt-3" data-act="stSummary"><i class="fa-solid fa-chart-simple"></i> Ver resumen del mes · ${s.exams[mk].score}/${s.exams[mk].total}</button>` : ''}
+  </div>`;
+}
+function stPaintHoy() {
+  const v = $('#view-hoy'); if (!v) return;
+  let h = $('#stHost');
+  const html = stCardHTML();
+  if (!html) { if (h) h.remove(); return; }
+  if (!h) { h = document.createElement('div'); h.id = 'stHost'; const after = $('#rsHost') || $('#hoyHero'); if (after) after.after(h); else v.prepend(h); }
+  else { const after = $('#rsHost') || $('#hoyHero'); if (after && after.nextElementSibling !== h) after.after(h); }
+  h.innerHTML = html;
+}
+
+/* ---------- Ajustes ---------- */
+function stSettingsHTML() {
+  const s = stX();
+  return `<div class="card space-y-3" id="stSettings">
+    <div class="flex items-center justify-between gap-3"><div><p class="text-[14px] font-semibold text-white">Crecer: plan de estudio</p><p class="text-[12px] muted">${s.mins} minutos de lunes a sábado. Cultura, buen hablar, casa, dinero y elegancia. Examen a fin de mes.</p></div>
+      <button class="switch" role="switch" data-act="stToggle" aria-checked="${s.on}" aria-label="Plan de estudio"></button></div>
+    ${s.on ? `<div class="seg">${[['09:30', 'Mañana'], ['15:30', 'Pausa'], ['23:30', 'Noche']].map(([v, n]) => `<button data-act="stAt" data-val="${v}" aria-pressed="${s.at === v}">${n} · ${v}</button>`).join('')}</div>` : ''}
+  </div>`;
+}
+const _stSettingsHTML = rsSettingsHTML;
+rsSettingsHTML = function () { return _stSettingsHTML() + stSettingsHTML(); };
+
+/* ---------- Rescate: el estudio también cuenta ---------- */
+const _stRsBuild = rsBuild;
+rsBuild = function (goal) {
+  const o = _stRsBuild(goal);
+  if (stOn() && goal !== 'ahorro') o.push({ id: 'estudio', area: 'mente', type: 'auto', target: goal === 'crisis' ? 8 : 5, text: `Estudiar ${goal === 'crisis' ? 8 : 5} días (${stX().mins} min)` });
+  return o;
+};
+const _stRsVal = rsVal;
+rsVal = function (o, a) {
+  if (o.id === 'estudio') { a = a || state.rescue.active; return Object.keys(stX().days).filter(d => d >= a.start).length; }
+  return _stRsVal(o, a);
+};
+
+/* ---------- Prisma ---------- */
+if (typeof prismaHandle === 'function') {
+  const _stPH = prismaHandle;
+  prismaHandle = function (raw) {
+    const q = String(raw || '').trim();
+    if (q && stOn() && typeof prNorm === 'function' && /\b(estudi\w*|leccion\w*|examen)\b/.test(prNorm(q))) {
+      prUser(q);
+      const s = stX(), k = calKey(), th = stThemeOf(k);
+      const msg = /examen/.test(prNorm(q)) ? (stExamOpen() ? 'Abro el examen del mes. ¡Tú puedes!' : 'El examen se abre los últimos 4 días del mes.')
+        : s.days[k] ? `Hoy ya estudiaste ✓. Llevas ${stMonthDays(k.slice(0, 7)).length} días este mes y una racha de ${stStreak()}.`
+        : th ? `Hoy toca ${ST_THEMES[th].name}: ${s.mins} minutos. Te lo abro.` : 'Hoy es domingo, día de descanso. Si quieres adelantar, te dejo elegir tema.';
+      prOut(prBubble(esc(msg)), msg);
+      setTimeout(() => { if (/examen/.test(prNorm(q))) { if (stExamOpen()) stOpenExam(); } else if (!s.days[k]) stOpenToday(); }, 700);
+      return;
+    }
+    return _stPH(raw);
+  };
+}
+
+/* ---------- Parche ---------- */
+if (typeof PATCH_HANDLERS === 'object') {
+  PATCH_HANDLERS.ESTUDIO = function (s, p) {
+    const d = p.datos || {};
+    s.study = Object.assign({ on: false, at: '15:30', mins: 10, done: {}, days: {}, exams: {} }, s.study || {});
+    if (d.activar !== undefined) s.study.on = !!d.activar;
+    if (/^\d{1,2}:\d{2}$/.test(String(d.hora || ''))) s.study.at = String(d.hora).padStart(5, '0');
+    if ([10, 15, 20].includes(Number(d.minutos))) s.study.mins = Number(d.minutos);
+    return `Crecer: ${s.study.on ? 'encendido' : 'apagado'}, ${s.study.mins} min a las ${s.study.at}.`;
+  };
+}
+
+/* ---------- Ganchos ---------- */
+const _stV10After = v10After;
+v10After = function () {
+  _stV10After();
+  try { if (state && ui.tab === 'hoy') stPaintHoy(); } catch (e) { if (typeof errPush === 'function') errPush('crecer: ' + e.message); }
+};
+Object.assign(V5_ACTIONS, {
+  stOpen: () => stOpenToday(),
+  stTheme: el => stOpenLesson(stNext(el.dataset.t)),
+  stExam: () => stOpenExam(),
+  stSummary: () => stOpenSummary(calKey().slice(0, 7), ''),
+  stToggle: () => { const s = stX(); s.on = !s.on; save(); renderAll(); toast(s.on ? `Crecer encendido: ${s.mins} min a las ${s.at}.` : 'Crecer apagado.', 'ok'); },
+  stAt: el => { stX().at = el.dataset.val; save(); renderAll(); }
+});
+
+/* =========================================================
+   v11 · PILARES
+   Diseño más limpio para todos. Toda función nueva viene APAGADA
+   y se enciende en Ajustes → Funciones.
+   ========================================================= */
+function v11X() {
+  const v = state.v11 = (state.v11 && typeof state.v11 === 'object') ? state.v11 : {};
+  ['persona', 'nn', 'pres', 'fos', 'palabra', 'gcal'].forEach(k => { if (typeof v[k] !== 'boolean') v[k] = false; });
+  v.nnList = Array.isArray(v.nnList) ? v.nnList : [];
+  v.nnMoves = v.nnMoves && typeof v.nnMoves === 'object' ? v.nnMoves : {};
+  v.presDays = v.presDays && typeof v.presDays === 'object' ? v.presDays : {};
+  v.fosLog = Array.isArray(v.fosLog) ? v.fosLog : [];
+  v.wordDays = v.wordDays && typeof v.wordDays === 'object' ? v.wordDays : {};
+  v.speech = v.speech && typeof v.speech === 'object' ? v.speech : {};
+  v.feel = v.feel && typeof v.feel === 'object' ? v.feel : {};
+  return v;
+}
+function v11On(k) { return !!(state && state.v11 && state.v11[k]); }
+if (typeof SECS === 'object' && !SECS.crecer) SECS.crecer = ['Crecer', 'fa-seedling', '#c4b5fd'];
+
+/* =========================================================
+   1. REPARACIÓN DE LA IA
+   ========================================================= */
+const AI_FALLBACK_ALL = {
+  gemini: ['gemini-flash-lite-latest', 'gemini-flash-latest', 'gemini-2.5-flash-lite', 'gemini-2.5-flash'],
+  claude: ['claude-haiku-5-5', 'claude-sonnet-5-5', 'claude-haiku-4-5'],
+  openai: ['gpt-5.4-mini', 'gpt-5-mini', 'gpt-4.1-mini', 'gpt-4o-mini']
+};
+/* Si ningún modelo conocido existe, pregunta a la IA qué modelos tiene la clave */
+async function aiDiscover(c) {
+  try {
+    if (c.prov === 'gemini') {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(c.key)}&pageSize=200`);
+      const j = await r.json(); if (!r.ok) return [];
+      const ok = (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => String(m.name || '').replace(/^models\//, ''));
+      const score = n => (/flash/.test(n) ? 0 : 5) + (/lite/.test(n) ? 0 : 1) + (/preview|exp|tts|image|live|audio|embed|think/.test(n) ? 10 : 0);
+      return ok.filter(n => /gemini/.test(n)).sort((a, b) => score(a) - score(b)).slice(0, 4);
+    }
+    if (c.prov === 'openai') {
+      const r = await fetch('https://api.openai.com/v1/models', { headers: { authorization: 'Bearer ' + c.key } });
+      const j = await r.json(); if (!r.ok) return [];
+      return (j.data || []).map(m => m.id).filter(id => /^gpt-/.test(id) && /mini/.test(id) && !/audio|realtime|search|transcribe|tts/.test(id)).sort().reverse().slice(0, 4);
+    }
+    if (c.prov === 'claude') {
+      const r = await fetch('https://api.anthropic.com/v1/models', { headers: { 'x-api-key': c.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' } });
+      const j = await r.json(); if (!r.ok) return [];
+      const ids = (j.data || []).map(m => m.id);
+      return ids.filter(id => /haiku/.test(id)).concat(ids.filter(id => /sonnet/.test(id))).slice(0, 4);
+    }
+  } catch (e) { /* nada */ }
+  return [];
+}
+const _v11AiOnce = aiCallOnce;
+aiCallOnce = async function (sys, msgs, cfgOverride) {
+  const c = cfgOverride || aiCfg();
+  if (c.prov !== 'gemini') {
+    const out = await _v11AiOnce(sys, msgs, cfgOverride);
+    if (!String(out || '').trim()) { const e = new Error('La IA respondió vacío. Prueba de nuevo.'); e.empty = true; throw e; }
+    return out;
+  }
+  /* Gemini: la clave va en la dirección (forma recomendada para apps web) y se avisa si Google bloquea la respuesta */
+  if (!c.key) throw new Error('sin-clave');
+  const ctl = new AbortController();
+  const to = setTimeout(() => ctl.abort(), 20000);
+  try {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(c.model || AI_PROV.gemini.model)}:generateContent?key=${encodeURIComponent(c.key)}`, { method: 'POST', signal: ctl.signal, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: msgs.map(x => ({ role: x.role === 'assistant' ? 'model' : 'user', parts: [{ text: x.text }] })), generationConfig: { responseMimeType: 'application/json', temperature: 0.3 } }) });
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const m = (j && j.error && j.error.message) || '';
+      if (res.status === 400 && /api key/i.test(m)) throw aiErr(401, m);
+      throw aiErr(res.status, m);
+    }
+    const cand = (j.candidates || [])[0] || {};
+    const out = ((cand.content || {}).parts || []).map(p => p.text || '').join('');
+    if (!out.trim()) {
+      const why = (j.promptFeedback && j.promptFeedback.blockReason) || cand.finishReason || '';
+      const e = new Error(/SAFETY|BLOCK/i.test(why) ? 'Google bloqueó esa respuesta por sus filtros. Prueba diciéndolo de otra forma.' : 'La IA respondió vacío. Prueba de nuevo.'); e.empty = true; throw e;
+    }
+    return out;
+  } catch (e) {
+    if (e.name === 'AbortError') { const er = new Error('La IA tardó demasiado en responder. Prueba de nuevo en un rato.'); er.timeout = true; throw er; }
+    if (e instanceof TypeError) throw new Error('No pude conectarme con la IA. Revisa tu internet.');
+    throw e;
+  } finally { clearTimeout(to); }
+};
+aiCall = async function (sys, msgs, cfgOverride) {
+  const c = Object.assign({}, cfgOverride || aiCfg());
+  const P = AI_PROV[c.prov];
+  if (!P) throw new Error('sin-clave');
+  const first = c.model || P.model;
+  let models = [first].concat((AI_FALLBACK_ALL[c.prov] || []).filter(m => m !== first));
+  let lastErr = null, discovered = false;
+  for (let i = 0; i < models.length; i++) {
+    const m = models[i];
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const out = await aiCallOnce(sys, msgs, Object.assign({}, c, { model: m }));
+        ui.aiModelUsed = m;
+        if (m !== first && !cfgOverride) { c.model = m; aiSave(c); }
+        return out;
+      } catch (e) {
+        lastErr = e;
+        if (e.status === 503 || e.status === 500 || e.status === 529 || e.empty) { if (attempt === 0) { await new Promise(r => setTimeout(r, 1500)); continue; } break; }
+        if (e.status === 429 || e.status === 404 || e.timeout) break;
+        if (e.status === 400 && /model/i.test(e.message || '')) break;
+        throw e; /* clave mala, sin saldo o sin internet: no sirve probar otros modelos */
+      }
+    }
+    if (i === models.length - 1 && !discovered && lastErr && lastErr.status === 404) {
+      discovered = true;
+      const more = (await aiDiscover(c)).filter(x => !models.includes(x));
+      models = models.concat(more);
+    }
+  }
+  throw lastErr || new Error('No se pudo conectar.');
+};
+async function aiDiagnose() {
+  const c = aiCfg();
+  const rows = [];
+  const show = (done) => openModal({ title: 'Prueba de la IA', html: `<div class="space-y-1.5">${rows.map(r => `<div class="st-fb ${r[0] ? 'ok' : 'bad'}"><i class="fa-solid ${r[0] ? 'fa-check' : 'fa-xmark'}"></i><span>${r[1]}</span></div>`).join('')}${done ? '' : '<p class="text-[13px] muted"><i class="fa-solid fa-spinner fa-spin"></i> Probando…</p>'}</div>`, actions: done ? [{ label: 'Cambiar IA o clave', onClick: () => setTimeout(() => openAiCfg(), 40) }, { label: 'Listo', kind: 'btn-primary' }] : [] });
+  rows.push([navigator.onLine, navigator.onLine ? 'Hay internet.' : 'No hay internet. Conéctate y prueba de nuevo.']);
+  if (!navigator.onLine) return show(true);
+  if (!c.prov || !c.key) { rows.push([false, 'No hay ninguna IA conectada. Toca «Cambiar IA o clave» y pega tu clave.']); return show(true); }
+  rows.push([true, `IA elegida: <b>${esc(AI_PROV[c.prov].name)}</b> · clave guardada en este celular.`]);
+  show(false);
+  const t0 = Date.now();
+  try {
+    const r = aiParse(await aiCall('Responde solo este JSON: {"reply":"ok","actions":[]}', [{ role: 'user', text: 'Prueba de conexión.' }]));
+    rows.push([!!r.reply, `Respondió en ${((Date.now() - t0) / 1000).toFixed(1)} s con el modelo <b>${esc(ui.aiModelUsed || c.model || '')}</b>. ¡Funciona!`]);
+  } catch (e) {
+    const m = e.message === 'sin-clave' ? 'Falta la clave.' : e.message;
+    rows.push([false, esc(m)]);
+    if (e.status === 401 || e.status === 403) rows.push([false, 'Qué hacer: crea una clave nueva en la página de la IA y pégala de nuevo.']);
+    else if (e.status === 429) rows.push([false, 'Qué hacer: espera unos minutos. En Gemini gratis hay un límite por minuto y por día.']);
+    else if (e.status === 402) rows.push([false, 'Qué hacer: carga saldo en la cuenta de la IA.']);
+  }
+  show(true);
+}
+
+/* =========================================================
+   2. GOOGLE CALENDAR: SINCRONIZACIÓN DIRECTA
+   Crea un calendario «Control» en tu cuenta y mantiene ahí tus bloques
+   y tareas. Cada vez actualiza lo que cambió y borra lo que ya no está:
+   nunca duplica.
+   ========================================================= */
+const GCAL_SCOPE = 'https://www.googleapis.com/auth/calendar.app.created';
+function gcX() { const g = state.gcal = (state.gcal && typeof state.gcal === 'object') ? state.gcal : {}; g.map = g.map && typeof g.map === 'object' ? g.map : {}; return g; }
+async function gcToken() {
+  if (typeof cloudAvailable === 'function' && !cloudAvailable()) throw new Error('Esto funciona en tu app publicada (GitHub Pages), no en la vista previa.');
+  await cloudInit();
+  if (!fb || !fb.auth.currentUser) throw new Error('Primero entra con Google en Ajustes → Cuenta y nube.');
+  const p = new firebase.auth.GoogleAuthProvider();
+  p.addScope(GCAL_SCOPE);
+  p.setCustomParameters({ login_hint: fb.auth.currentUser.email || '' });
+  let r;
+  try { r = await fb.auth.currentUser.reauthenticateWithPopup(p); }
+  catch (e) {
+    if (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request') throw new Error('Cerraste la ventana de Google. Toca Sincronizar de nuevo.');
+    if (e.code === 'auth/popup-blocked') throw new Error('El teléfono bloqueó la ventana de Google. Permite ventanas emergentes para tu app y prueba de nuevo.');
+    if (e.code === 'auth/user-mismatch') throw new Error('Elige la misma cuenta de Google con la que entraste a la app.');
+    throw new Error(`Google no dio permiso (${e.code || e.message}).`);
+  }
+  const tok = r && r.credential && r.credential.accessToken;
+  if (!tok) throw new Error('Google no entregó el permiso del calendario.');
+  return tok;
+}
+async function gcFetch(tok, path, method = 'GET', body) {
+  const res = await fetch('https://www.googleapis.com/calendar/v3' + path, { method, headers: Object.assign({ authorization: 'Bearer ' + tok }, body ? { 'content-type': 'application/json' } : {}), body: body ? JSON.stringify(body) : undefined });
+  if (res.status === 204) return {};
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const msg = (j.error && j.error.message) || '';
+    const e = new Error(res.status === 403 && /not been used|disabled|accessNotConfigured/i.test(msg) ? 'Falta activar «Google Calendar API» en tu proyecto de Google Cloud (paso 1 de la guía).' : res.status === 403 && /insufficient|scope/i.test(msg) ? 'Google no dio permiso para el calendario. Toca Sincronizar y acepta el permiso.' : res.status === 401 ? 'El permiso de Google venció. Toca Sincronizar de nuevo.' : `Google Calendar respondió con un error (${res.status}).`);
+    e.status = res.status; throw e;
+  }
+  return j;
+}
+function gcTz() { return (Intl.DateTimeFormat().resolvedOptions().timeZone) || 'America/Santiago'; }
+function gcIso(k, min) { const d = parseKey(k); d.setHours(0, 0, 0, 0); d.setMinutes(min); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}:00`; }
+function gcDesired() {
+  const tz = gcTz(), out = {};
+  exportGroups().forEach(g => {
+    const k = nextDateFor(g.days);
+    const key = 'g:' + prNorm(g.title) + ':' + g.start + ':' + g.days.slice().sort().join('');
+    out[key] = { summary: g.title, start: { dateTime: gcIso(k, g.start), timeZone: tz }, end: { dateTime: gcIso(k, g.start + g.dur), timeZone: tz }, recurrence: [`RRULE:FREQ=WEEKLY;BYDAY=${g.days.map(d => ICS_DAYS[d]).join(',')}`], reminders: { useDefault: false, overrides: g.alarm !== null && g.alarm !== undefined ? [{ method: 'popup', minutes: Math.max(0, g.alarm) }] : [] } };
+  });
+  if (typeof stOn === 'function' && stOn()) {
+    const s = stX(), st = dayMin(hhmmToMin(s.at)), k = nextDateFor([1, 2, 3, 4, 5, 6]);
+    out['g:crecer'] = { summary: `📚 Crecer · ${s.mins} min`, start: { dateTime: gcIso(k, st), timeZone: tz }, end: { dateTime: gcIso(k, st + s.mins), timeZone: tz }, recurrence: ['RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA'], reminders: { useDefault: false, overrides: [{ method: 'popup', minutes: 0 }] } };
+  }
+  const lim = addDays(calKey(), 30);
+  state.tasks.filter(t => !t.done && t.time && t.date >= calKey() && t.date <= lim).forEach(t => {
+    const s = hhmmToMin(t.time);
+    out['t:' + t.id] = { summary: t.title, start: { dateTime: gcIso(t.date, s), timeZone: tz }, end: { dateTime: gcIso(t.date, s + Math.max(15, t.dur || 30)), timeZone: tz }, reminders: { useDefault: false, overrides: [{ method: 'popup', minutes: 10 }] } };
+  });
+  Object.values(out).forEach(ev => { ev.description = 'Creado por Control. Si lo cambias aquí, la próxima sincronización lo deja como está en la app.'; });
+  return out;
+}
+function gcHash(o) { const s = JSON.stringify(o); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return String(h); }
+async function gcSync() {
+  if (!v11On('gcal')) return toast('Primero enciende Google Calendar en Ajustes → Funciones.', 'info');
+  if (!navigator.onLine) return toast('Necesitas internet para sincronizar.', 'warn');
+  const g = gcX();
+  if (ui.gcBusy) return;
+  ui.gcBusy = true;
+  toast('Conectando con Google…', 'info');
+  try {
+    const tok = await gcToken();
+    if (g.calId) { try { await gcFetch(tok, `/calendars/${encodeURIComponent(g.calId)}`); } catch (e) { if (e.status === 404) { g.calId = null; g.map = {}; } else throw e; } }
+    if (!g.calId) { const c = await gcFetch(tok, '/calendars', 'POST', { summary: 'Control', description: 'Tu horario y tareas de la app Control.', timeZone: gcTz() }); g.calId = c.id; g.map = {}; }
+    const cal = `/calendars/${encodeURIComponent(g.calId)}/events`;
+    const want = gcDesired();
+    let add = 0, upd = 0, del = 0;
+    for (const [key, ev] of Object.entries(want)) {
+      const h = gcHash(ev), cur = g.map[key];
+      if (cur && cur.h === h) continue;
+      if (cur && cur.id) {
+        try { await gcFetch(tok, `${cal}/${encodeURIComponent(cur.id)}`, 'PUT', ev); g.map[key] = { id: cur.id, h }; upd++; continue; }
+        catch (e) { if (e.status !== 404 && e.status !== 410) throw e; }
+      }
+      const r = await gcFetch(tok, cal, 'POST', ev); g.map[key] = { id: r.id, h }; add++;
+    }
+    for (const key of Object.keys(g.map)) {
+      if (want[key]) continue;
+      try { await gcFetch(tok, `${cal}/${encodeURIComponent(g.map[key].id)}`, 'DELETE'); } catch (e) { if (e.status !== 404 && e.status !== 410) throw e; }
+      delete g.map[key]; del++;
+    }
+    g.last = Date.now();
+    save(); renderAll();
+    toast(add + upd + del ? `Google Calendar al día ✓ ${add} nuevos · ${upd} cambiados · ${del} borrados` : 'Google Calendar ya estaba al día ✓', 'ok', 5000);
+  } catch (e) {
+    save();
+    toast(e.message || 'No se pudo sincronizar.', 'err', 7000);
+  } finally { ui.gcBusy = false; }
+}
+function gcGuide() {
+  openModal({
+    title: 'Configurar Google Calendar',
+    html: `<p class="text-[13px] muted -mt-1">Se hace una sola vez, en el computador o en el navegador del teléfono. Son 5 minutos.</p>
+      <ol class="ai-steps">
+        <li>Entra a <b>console.cloud.google.com</b> con tu cuenta y arriba elige el proyecto <b>Control-TDAH</b> (es el mismo de Firebase).</li>
+        <li>Menú → <b>APIs y servicios</b> → <b>Biblioteca</b>. Busca <b>Google Calendar API</b> y toca <b>Habilitar</b>.</li>
+        <li>Menú → <b>APIs y servicios</b> → <b>Pantalla de consentimiento de OAuth</b> (o «Google Auth Platform» → <b>Público</b>). Si dice «Prueba», agrega tu correo en <b>Usuarios de prueba</b>.</li>
+        <li>Vuelve a la app, entra con Google en <b>Cuenta y nube</b> y toca <b>Sincronizar ahora</b>.</li>
+        <li>Google dirá «Google no verificó esta app». Es normal porque es tu app personal: toca <b>Avanzado</b> → <b>Ir a Control</b> → <b>Continuar</b>.</li>
+      </ol>
+      <p class="text-[12px] dim">La app solo puede ver y cambiar el calendario «Control» que ella misma crea. Tus otros calendarios no los toca.</p>`,
+    actions: [{ label: 'Listo', kind: 'btn-primary' }]
+  });
+}
+
+/* =========================================================
+   3. NO NEGOCIABLES 🔒
+   ========================================================= */
+function nnSig(e) { return String(e.kind || 'x') + ':' + prNorm(String(e.title || '').replace(/\d{1,2}:\d{2}/g, '')).slice(0, 50); }
+function nnIs(e) { return v11On('nn') && !!e && v11X().nnList.includes(nnSig(e)); }
+function nnToday() { if (!v11On('nn')) return []; return dayPlan().filter(e => e.checkable && nnIs(e)); }
+function nnMovesToday(e) { const k = calKey(); return ((v11X().nnMoves[k] || {})[nnSig(e)]) || 0; }
+const _v11OpenDayItem = openDayItem;
+openDayItem = function (key) {
+  const e = dayPlan().find(x => x.key === key);
+  if (e && e.kind === 'leave' && v11On('pres') && !e.done) return presOpen(e);
+  _v11OpenDayItem(key);
+  if (!e || !v11On('nn') || !e.checkable) return;
+  const body = document.querySelector('#modalRoot .modal-body');
+  if (!body) return;
+  const on = nnIs(e);
+  const b = document.createElement('button');
+  b.className = 'btn btn-ghost btn-sm w-full nn-toggle' + (on ? ' on' : '');
+  b.dataset.act = 'nnToggle'; b.dataset.key = key;
+  b.innerHTML = on ? '<i class="fa-solid fa-lock"></i> No negociable · tocar para quitar' : '<i class="fa-solid fa-lock-open"></i> Marcar como no negociable';
+  body.appendChild(b);
+  if (on) { const p = document.createElement('p'); p.className = 'text-[12px] dim'; p.textContent = 'Se hace sí o sí. Puedes moverla de hora una sola vez al día y no se puede saltar.'; body.appendChild(p); }
+};
+const _v11OpenDayMove = openDayMove;
+openDayMove = function (key) {
+  const e = dayPlan().find(x => x.key === key);
+  if (nnIs(e) && nnMovesToday(e) >= 1) { sound('error'); return toast('🔒 Ya la moviste una vez hoy. Es no negociable: toca hacerla.', 'warn', 4500); }
+  return _v11OpenDayMove(key);
+};
+const _v11ApplyMove = applyMove;
+applyMove = function (k, e, t) {
+  if (nnIs(e)) { const v = v11X(); v.nnMoves[k] = v.nnMoves[k] || {}; v.nnMoves[k][nnSig(e)] = (v.nnMoves[k][nnSig(e)] || 0) + 1; Object.keys(v.nnMoves).filter(d => d < addDays(k, -7)).forEach(d => delete v.nnMoves[d]); }
+  return _v11ApplyMove(k, e, t);
+};
+const _v11DaySkip = daySkip;
+daySkip = function (key) {
+  const e = dayPlan().find(x => x.key === key);
+  if (nnIs(e)) { sound('error'); return toast(nnMovesToday(e) ? '🔒 Es no negociable: hoy no se salta.' : '🔒 Es no negociable: hoy no se salta. Si necesitas, muévela de hora una vez.', 'warn', 4500); }
+  return _v11DaySkip(key);
+};
+const _v11RowHTML = rowHTML;
+rowHTML = function (e, now) {
+  const h = _v11RowHTML(e, now);
+  if (!nnIs(e)) return h;
+  return h.replace('<div class="dl-item ', '<div class="dl-item nn ').replace(/(<span class="dl-t[^>]*>)/, '$1<i class="fa-solid fa-lock nn-lock" aria-label="No negociable"></i> ');
+};
+
+/* =========================================================
+   4. PRESENCIA ANTES DE SALIR
+   ========================================================= */
+const PRES_ITEMS = [['ducha', 'fa-shower', 'Ducha y desodorante'], ['dientes', 'fa-tooth', 'Dientes'], ['ropa', 'fa-shirt', 'Ropa limpia y planchada'], ['zapatos', 'fa-shoe-prints', 'Zapatos limpios'], ['pelo', 'fa-scissors', 'Pelo y barba en orden'], ['unas', 'fa-hand', 'Uñas cortas y limpias'], ['perfume', 'fa-spray-can-sparkles', 'Perfume']];
+function presOpen(e) {
+  openModal({
+    title: 'Antes de salir',
+    html: `<p class="text-[13px] muted -mt-1">60 segundos frente al espejo. Marca lo que ya está.</p>
+      <div class="grid gap-1.5">${PRES_ITEMS.map(([k, ic, n]) => `<button class="st-opt pres-opt" data-act="multiPick" data-group="pres" data-val="${k}" aria-pressed="false"><i class="fa-solid ${ic}"></i> ${n}</button>`).join('')}</div>
+      <p id="modalErr" class="text-[13px] text-rose-300" hidden></p>`,
+    actions: [{ label: 'Otro momento', onClick: () => setTimeout(() => _v11OpenDayItem(e.key), 40) }, { label: 'Salgo presentable', kind: 'btn-primary', icon: 'fa-check', onClick: () => {
+      const got = $$('[data-group="pres"][aria-pressed="true"]').length;
+      if (got < PRES_ITEMS.length - 2) return modalError(`Te faltan ${PRES_ITEMS.length - got}. Tómate un minuto más 😉`);
+      const k = calKey(), v = v11X();
+      v.presDays[k] = got;
+      /* Si sales a tiempo, cuenta también para «llegar presentable» del Modo Rescate */
+      try { const a = state.rescue && state.rescue.active; if (a && a.objs.some(o => o.id === 'llegar') && nowMin() <= e.start + 5 && rsWorkToday()) { a.log[k] = a.log[k] || {}; a.log[k].llegar = 1; } } catch (er) { /* nada */ }
+      save();
+      dayDo(e.key);
+      toast('Presentable ✓ Sal con calma.', 'ok');
+    } }]
+  });
+}
+
+/* =========================================================
+   5. PAUSA FÓSFORO (cuando te enciendes)
+   ========================================================= */
+const FOS_EMO = ['Rabia', 'Frustración', 'Ansiedad', 'Celos', 'Vergüenza', 'Tristeza', 'Impaciencia'];
+const FOS_TRIG = ['Trabajo', 'Un cliente', 'Un compañero', 'Familia', 'Amistades o pareja', 'Dinero', 'Esperas o tráfico', 'Yo mismo', 'Otro'];
+function fosOpen() {
+  let n = 0;
+  const steps = [['Inhala', 4], ['Sostén', 2], ['Exhala lento', 6]];
+  openModal({
+    title: 'Pausa fósforo',
+    html: `<p class="text-[13px] muted -mt-1 text-center">Antes de responder, 60 segundos para ti.</p>
+      <div class="fos-wrap"><div class="fos-orb" id="fosOrb"></div><p id="fosTxt" class="fos-txt">Inhala</p><p id="fosCnt" class="text-[12px] muted num">Respiración 1 de 5</p></div>`,
+    onOpen: () => {
+      let i = 0, cyc = 1;
+      const tick = () => {
+        if ($('#modalRoot').hidden || !$('#fosOrb')) return;
+        const [t, s] = steps[i];
+        $('#fosTxt').textContent = t; $('#fosCnt').textContent = `Respiración ${cyc} de 5`;
+        const o = $('#fosOrb'); o.style.transition = `transform ${s}s ease-in-out`; o.style.transform = i === 0 ? 'scale(1.35)' : i === 2 ? 'scale(.8)' : o.style.transform;
+        ui.fosT = setTimeout(() => { i++; if (i === steps.length) { i = 0; cyc++; } if (cyc > 5) return fosStep2(); tick(); }, s * 1000);
+      };
+      tick();
+    },
+    onClose: () => clearTimeout(ui.fosT),
+    actions: [{ label: 'Saltar respiración', onClick: () => { clearTimeout(ui.fosT); setTimeout(fosStep2, 40); } }]
+  });
+  void n;
+}
+function fosStep2() {
+  clearTimeout(ui.fosT);
+  openModal({
+    title: '¿Qué pasó?',
+    html: `<p class="eyebrow">¿Qué sientes?</p><div class="flex flex-wrap gap-1.5">${FOS_EMO.map(x => `<button class="chip-btn" data-act="segPick" data-group="fosE" data-val="${x}" aria-pressed="false">${x}</button>`).join('')}</div>
+      <p class="eyebrow mt-2">¿Qué te encendió?</p><div class="flex flex-wrap gap-1.5">${FOS_TRIG.map(x => `<button class="chip-btn" data-act="segPick" data-group="fosT" data-val="${x}" aria-pressed="false">${x}</button>`).join('')}</div>
+      <div class="st-box st-hoy"><p class="eyebrow"><i class="fa-solid fa-bolt"></i> Antes de responder</p><p class="text-[13.5px] mt-1">¿Qué quieres lograr con esa persona o situación? Responde <b>en 10 minutos</b>, no ahora. Lo que digas con calma te representa mejor.</p></div>`,
+    actions: [{ label: 'Guardar', kind: 'btn-primary', icon: 'fa-check', onClick: () => {
+      const v = v11X();
+      v.fosLog.unshift({ ts: Date.now(), day: calKey(), emo: segValue('fosE') || '', trig: segValue('fosT') || '' });
+      v.fosLog = v.fosLog.slice(0, 300);
+      reward(10, 2); save(); renderAll();
+      const s = fosStats();
+      toast(`Bien hecho: frenaste antes de explotar 🧯${s.top ? ` · Lo que más te enciende: ${s.top}` : ''}`, 'ok', 5000);
+    } }]
+  });
+}
+function fosStats(days = 30) {
+  const from = addDays(calKey(), -days + 1);
+  const L = v11X().fosLog.filter(x => x.day >= from);
+  const cnt = {}; L.forEach(x => { if (x.trig) cnt[x.trig] = (cnt[x.trig] || 0) + 1; });
+  const top = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0] || '';
+  const emo = {}; L.forEach(x => { if (x.emo) emo[x.emo] = (emo[x.emo] || 0) + 1; });
+  return { n: L.length, top, cnt, emo };
+}
+
+/* =========================================================
+   6. PALABRA DEL DÍA y RETO DE HABLA (sábados)
+   ========================================================= */
+const WORDS = [
+  ['Pertinente', 'Que viene al caso.', 'Hizo una pregunta pertinente.'], ['Ecuánime', 'Que mantiene la calma y juzga con justicia.', 'Fue ecuánime en la discusión.'], ['Elocuente', 'Que habla con claridad y convence.', 'Dio una respuesta elocuente.'],
+  ['Perseverante', 'Que sigue aunque cueste.', 'Es perseverante con su rutina.'], ['Prudente', 'Que piensa antes de actuar.', 'Fue prudente con el dinero.'], ['Íntegro', 'Que actúa igual aunque nadie lo vea.', 'Es un hombre íntegro.'],
+  ['Asertivo', 'Que dice lo que piensa con respeto.', 'Fue asertivo con su jefe.'], ['Meticuloso', 'Que cuida cada detalle.', 'Es meticuloso al cuadrar la caja.'], ['Diligente', 'Que hace las cosas con rapidez y cuidado.', 'Un garzón diligente.'],
+  ['Pragmático', 'Que busca lo práctico y lo que funciona.', 'Tomó una decisión pragmática.'], ['Empatía', 'Capacidad de ponerse en el lugar del otro.', 'Atendió al cliente con empatía.'], ['Mesura', 'Moderación, sin exagerar.', 'Habló con mesura.'],
+  ['Sensato', 'Que tiene buen juicio.', 'Fue un consejo sensato.'], ['Afable', 'Agradable y amable en el trato.', 'Es afable con todos.'], ['Elocuencia', 'Arte de hablar bien.', 'Su elocuencia sorprendió a todos.'],
+  ['Resiliencia', 'Capacidad de recuperarse de los golpes.', 'Mostró resiliencia tras perder el trabajo.'], ['Coherente', 'Que hace lo que dice.', 'Su plan es coherente.'], ['Ameno', 'Agradable, que se disfruta.', 'Tuvimos una charla amena.'],
+  ['Efímero', 'Que dura muy poco.', 'El enojo es efímero si no lo alimentas.'], ['Inherente', 'Que es parte natural de algo.', 'El esfuerzo es inherente al progreso.'], ['Ímpetu', 'Fuerza o energía para empezar algo.', 'Empezó la semana con ímpetu.'],
+  ['Sutil', 'Delicado, que no se nota a primera vista.', 'Hizo un comentario sutil.'], ['Austero', 'Que gasta solo lo necesario.', 'Este mes será austero.'], ['Discreto', 'Que no llama la atención; reservado.', 'Fue discreto con el tema.'],
+  ['Cortés', 'Atento y educado.', 'Un saludo cortés abre puertas.'], ['Idóneo', 'Adecuado para algo.', 'Es el momento idóneo para ahorrar.'], ['Verosímil', 'Que parece verdad.', 'Su excusa no era verosímil.'],
+  ['Exhaustivo', 'Completo, que no deja nada fuera.', 'Hizo un inventario exhaustivo.'], ['Conciso', 'Breve y claro.', 'Sé conciso en el correo.'], ['Escueto', 'Corto, con lo justo.', 'Dio una respuesta escueta.'],
+  ['Reticente', 'Que no se anima o duda en hacer algo.', 'Estaba reticente a pedir ayuda.'], ['Proactivo', 'Que se adelanta y actúa sin que se lo pidan.', 'Fue proactivo y repuso el stock.'], ['Ineludible', 'Que no se puede evitar.', 'Pagar el arriendo es ineludible.'],
+  ['Templanza', 'Control de los impulsos.', 'Con templanza no compró por impulso.'], ['Gratitud', 'Agradecer lo que se tiene.', 'Escribió tres cosas de gratitud.'], ['Ecléctico', 'Que combina estilos distintos.', 'Tiene un gusto musical ecléctico.'],
+  ['Altruista', 'Que ayuda a otros sin esperar nada.', 'Un gesto altruista.'], ['Benévolo', 'Bondadoso, de buena voluntad.', 'Fue benévolo con el error del otro.'], ['Cauteloso', 'Que actúa con cuidado.', 'Fue cauteloso con la oferta.'],
+  ['Elegancia', 'Sencillez y buen gusto al mismo tiempo.', 'La elegancia está en los detalles.'], ['Sobrio', 'Sencillo, sin excesos.', 'Usó un traje sobrio.'], ['Impecable', 'Sin ninguna falla o mancha.', 'Dejó la cocina impecable.'],
+  ['Puntual', 'Que llega a la hora.', 'Ser puntual es respeto.'], ['Tenaz', 'Que no se rinde fácil.', 'Es tenaz con sus metas.'], ['Lúcido', 'Que piensa con claridad.', 'Estaba lúcido para decidir.'],
+  ['Ponderar', 'Pensar con cuidado los pros y contras.', 'Ponderó antes de comprar.'], ['Discernir', 'Distinguir lo correcto de lo que no lo es.', 'Aprendió a discernir qué es urgente.'], ['Postergar', 'Dejar algo para después.', 'Dejó de postergar el aseo.'],
+  ['Mitigar', 'Hacer que algo sea menos grave.', 'El fondo de emergencia mitiga los imprevistos.'], ['Priorizar', 'Poner primero lo importante.', 'Hoy prioriza la deuda.'], ['Sintetizar', 'Resumir lo esencial.', 'Sintetizó la reunión en tres ideas.'],
+  ['Argumentar', 'Dar razones para defender una idea.', 'Argumentó bien su propuesta.'], ['Matizar', 'Agregar detalles para precisar una idea.', 'Matizó su opinión con datos.'], ['Inferir', 'Sacar una conclusión a partir de datos.', 'De los gastos infirió el problema.'],
+  ['Cotidiano', 'De todos los días.', 'Los hábitos cotidianos te forman.'], ['Paulatino', 'Que avanza poco a poco.', 'Un cambio paulatino pero firme.'], ['Óptimo', 'Lo mejor posible.', 'Encontró el horario óptimo.'],
+  ['Fehaciente', 'Que prueba algo sin dudas.', 'Tiene pruebas fehacientes.'], ['Locuaz', 'Que habla mucho.', 'Estaba locuaz después del café.'], ['Taciturno', 'Callado, de pocas palabras.', 'Llegó taciturno del trabajo.']
+];
+function wordToday() { const d = parseKey(calKey()); const n = Math.floor(d.getTime() / 86400e3); return WORDS[((n % WORDS.length) + WORDS.length) % WORDS.length]; }
+function speechWeekKey() { const d = parseKey(calKey()); const sat = addDays(calKey(), -((d.getDay() + 1) % 7)); return sat; }
+function speechOpen() {
+  let left = 60;
+  openModal({
+    title: 'Reto de habla',
+    html: `<p class="text-[13px] muted -mt-1">Abre la grabadora del teléfono y cuenta tu semana en 60 segundos. Después escúchate una vez.</p>
+      <ol class="ai-steps"><li>Qué hiciste esta semana.</li><li>Qué aprendiste.</li><li>Qué viene la próxima.</li></ol>
+      <p class="text-[12.5px] dim">Reglas: sin «o sea» ni «eh». Si te trabas, haz una pausa y sigue.${state.v11 && state.v11.palabra ? ` Usa la palabra de hoy: <b class="ac">${esc(wordToday()[0])}</b>.` : ''}</p>
+      <p id="spT" class="sp-timer num">1:00</p>`,
+    onOpen: () => { const t = () => { if (!$('#spT')) return; left--; $('#spT').textContent = `0:${pad2(Math.max(0, left))}`; if (left > 0) ui.spT = setTimeout(t, 1000); else { sound('finish'); vibrate([60, 40, 60]); $('#spT').textContent = '¡Tiempo!'; } }; ui.spT = setTimeout(t, 1000); },
+    onClose: () => clearTimeout(ui.spT),
+    actions: [{ label: 'Después' }, { label: 'Lo hice', kind: 'btn-primary', icon: 'fa-check', onClick: () => { v11X().speech[speechWeekKey()] = Date.now(); reward(25, 5); save(); renderAll(); toast('Reto de habla hecho 🎙️', 'ok'); } }]
+  });
+}
+
+/* =========================================================
+   7. MI PERSONA: 7 PILARES
+   ========================================================= */
+const PILLARS = [
+  { k: 'emo', name: 'Emociones', icon: 'fa-yin-yang', c: '217, 184, 106', tip: 'Registra cómo te sientes cada día y usa la Pausa fósforo cuando te enciendas.' },
+  { k: 'eloc', name: 'Elocuencia y cultura', icon: 'fa-comment-dots', c: '196, 181, 253', tip: 'Haz tus 10 minutos de Crecer y usa la palabra del día.' },
+  { k: 'pres', name: 'Presencia', icon: 'fa-user-tie', c: '233, 180, 99', tip: 'Haz la lista de 60 segundos antes de salir y tus cuidados personales.' },
+  { k: 'casa', name: 'Casa', icon: 'fa-house-chimney', c: '216, 162, 122', tip: 'Haz la zona del día: 20 minutos y listo.' },
+  { k: 'dinero', name: 'Dinero', icon: 'fa-wallet', c: '127, 168, 110', tip: 'No te pases del gasto del día y anota lo que gastas.' },
+  { k: 'cuerpo', name: 'Cuerpo', icon: 'fa-person-running', c: '111, 163, 196', tip: 'Cumple tus entrenamientos y tus comidas.' },
+  { k: 'trabajo', name: 'Trabajo', icon: 'fa-briefcase', c: '232, 226, 214', tip: 'Sal a la hora y cumple tus recordatorios del turno.' }
+];
+const PIL_SEC = { trabajo: 'trabajo', casa: 'casa', mascotas: 'casa', cuerpo: 'cuerpo', comida: 'cuerpo', dinero: 'dinero', mente: 'emo', crecer: 'eloc' };
+const PIL_PRES_RE = /higiene|ducha|afeit|skincare|cara|pelo|uñas|barba|dientes|cepill|perfume|depil/i;
+function pilDays(n, endK) { const out = []; for (let i = n - 1; i >= 0; i--) out.push(addDays(endK, -i)); return out; }
+function pilCompute(days) {
+  const tot = {}, done = {}; PILLARS.forEach(p => { tot[p.k] = 0; done[p.k] = 0; });
+  const extra = {}; PILLARS.forEach(p => { extra[p.k] = []; });
+  const today = calKey();
+  days.forEach(k => {
+    let plan = []; try { plan = dayPlan(k); } catch (e) { plan = []; }
+    plan.forEach(e => {
+      if (!e.checkable || e.optional || e.kind === 'study') return;
+      if (k === today && !e.done && e.start != null && e.start > nowMin()) return; /* lo que aún no toca no resta */
+      const p = PIL_PRES_RE.test(e.title || '') ? 'pres' : PIL_SEC[e.sec];
+      if (!p) return;
+      tot[p]++; if (e.done) done[p]++;
+    });
+  });
+  const ratio = (a, b) => b > 0 ? Math.min(1, a / b) : null;
+  const n = days.length, set = new Set(days);
+  /* Emociones */
+  if (secOn('mente')) extra.emo.push(ratio(new Set(state.mente.checkins.filter(c => set.has(c.day)).map(c => c.day)).size, Math.max(1, Math.round(n * 5 / 7))));
+  /* Elocuencia */
+  if (typeof stOn === 'function' && stOn()) extra.eloc.push(ratio(Object.keys(stX().days).filter(d => set.has(d)).length, Math.max(1, Math.round(n * 6 / 7))));
+  if (v11On('palabra')) extra.eloc.push(ratio(Object.keys(v11X().wordDays).filter(d => set.has(d)).length, Math.max(1, Math.round(n * 4 / 7))));
+  /* Presencia */
+  if (v11On('pres')) { const work = days.filter(d => { const s = state.schedule.days[parseKey(d).getDay()]; return s && s.work && d <= today; }).length; if (work) extra.pres.push(ratio(Object.keys(v11X().presDays).filter(d => set.has(d)).length, work)); }
+  /* Casa: zonas */
+  if (typeof zoneOf === 'function' && secOn('agenda.zonas')) { const zd = days.filter(d => d < today && zoneOf(d)); if (zd.length) extra.casa.push(ratio(zd.filter(d => (state.adone[d] || {}).zona).length, zd.length)); }
+  /* Dinero: días sin pasarse del ocio diario */
+  if (secOn('finanzas')) {
+    try {
+      const c = ladderCfg();
+      if (c.ocioMonth > 0) {
+        const per = {}; state.finance.history.filter(h => h.kind === 'gasto' && h.cat === 'gustos' && !h.fromFund && !h.vault).forEach(h => { const d = dayKey(h.ts); if (set.has(d)) per[d] = (per[d] || 0) + h.amount; });
+        const past = days.filter(d => d <= today);
+        const ok = past.filter(d => { const dim = new Date(parseKey(d).getFullYear(), parseKey(d).getMonth() + 1, 0).getDate(); return (per[d] || 0) <= c.ocioMonth / dim * 1.15; }).length;
+        extra.dinero.push(ratio(ok, past.length));
+      }
+    } catch (e) { /* nada */ }
+  }
+  /* Cuerpo: entrenos vs. días de plan */
+  if (secOn('cuerpo') && state.training.plan) {
+    const planned = days.filter(d => d < today && state.training.plan.days && state.training.plan.days[parseKey(d).getDay()]).length;
+    if (planned) extra.cuerpo.push(ratio(days.filter(d => (state.training.log[d] || {}).fin).length, planned));
+  }
+  const out = {};
+  PILLARS.forEach(p => {
+    const m = extra[p.k].filter(x => x !== null);
+    const r = ratio(done[p.k], tot[p.k]);
+    if (r !== null) m.push(r);
+    out[p.k] = m.length ? Math.round(m.reduce((a, b) => a + b, 0) / m.length * 100) : null;
+  });
+  const vals = Object.values(out).filter(x => x !== null);
+  out.all = vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : null;
+  return out;
+}
+function pilWeek(offset = 0) {
+  const key = calKey() + ':' + offset + ':' + Object.keys(state.adone[calKey()] || {}).length + ':' + state.finance.history.length + ':' + state.tasks.filter(t => t.done).length + ':' + state.mente.checkins.length + ':' + JSON.stringify(state.v11 || {}).length;
+  ui.pilCache = ui.pilCache || {};
+  const c = ui.pilCache[offset];
+  if (c && c.key === key && Date.now() - c.t < 120000) return c.v;
+  const v = pilCompute(pilDays(7, addDays(calKey(), -offset * 7)));
+  ui.pilCache[offset] = { key, t: Date.now(), v };
+  return v;
+}
+function pilLevel(p) { return p == null ? '—' : p >= 85 ? 'Ejemplar' : p >= 70 ? 'Sólido' : p >= 50 ? 'Constante' : p >= 30 ? 'Despertando' : 'Empezando'; }
+function personaCardHTML() {
+  const w = pilWeek(0);
+  const weak = PILLARS.filter(p => w[p.k] !== null).sort((a, b) => w[a.k] - w[b.k])[0];
+  return `<button class="card w-full text-left v11-slide persona-card" data-act="personaOpen">
+    <div class="flex items-center gap-3"><span class="st-ico"><i class="fa-solid fa-chess-king"></i></span>
+      <div class="flex-1 min-w-0"><p class="eyebrow">Mi persona · esta semana</p><p class="text-[14px] text-white font-semibold mt-0.5">${pilLevel(w.all)}${weak ? ` · foco: ${esc(weak.name)}` : ''}</p></div>
+      <span class="rs-pct num">${w.all == null ? '—' : w.all + '%'}</span></div>
+    <div class="pil-mini">${PILLARS.map(p => `<span title="${esc(p.name)}" style="--pc:${p.c}"><i style="height:${w[p.k] == null ? 4 : Math.max(6, w[p.k])}%"></i><b class="fa-solid ${p.icon}"></b></span>`).join('')}</div>
+  </button>`;
+}
+function personaOpen() {
+  const w = pilWeek(0), prev = pilWeek(1);
+  const fs = v11On('fos') ? fosStats(30) : null;
+  openModal({
+    title: 'Mi persona',
+    html: `<div class="st-win"><span class="num">${w.all == null ? '—' : w.all + '%'}</span><span>Nivel <b class="text-white">${pilLevel(w.all)}</b> esta semana${prev.all != null && w.all != null ? ` · ${w.all >= prev.all ? '▲' : '▼'} ${Math.abs(w.all - prev.all)} vs. la anterior` : ''}</span></div>
+      <div class="space-y-2">${PILLARS.map(p => {
+        const v = w[p.k], pv = prev[p.k];
+        return `<div class="pil-row" style="--pc:${p.c}"><span class="pil-ic"><i class="fa-solid ${p.icon}"></i></span>
+          <div class="flex-1 min-w-0"><div class="flex items-center justify-between gap-2"><p class="text-[13.5px] text-white font-semibold">${esc(p.name)}</p><p class="text-[12px] num ${v == null ? 'dim' : 'text-white'}">${v == null ? 'sin datos' : v + '%'}${v != null && pv != null && v !== pv ? ` <span class="${v > pv ? 'text-emerald-300' : 'text-rose-300'}">${v > pv ? '▲' : '▼'}${Math.abs(v - pv)}</span>` : ''}</p></div>
+          <span class="bar mt-1"><i style="width:${v || 0}%;background:rgb(var(--pc))"></i></span>
+          ${v != null && v < 60 ? `<p class="text-[11.5px] muted mt-1">${esc(p.tip)}</p>` : ''}</div></div>`;
+      }).join('')}</div>
+      ${fs && fs.n ? `<div class="st-box"><p class="eyebrow">Pausa fósforo · 30 días</p><p class="text-[13px] mt-1">${plural(fs.n, 'pausa', 'pausas')}${fs.top ? ` · lo que más te enciende: <b>${esc(fs.top)}</b>` : ''}</p></div>` : ''}
+      <p class="text-[11.5px] dim">Se calcula solo con lo que ya marcas en la app. «Sin datos» = esa área aún no tiene nada que medir.</p>`,
+    actions: [{ label: 'Reporte del mes', icon: 'fa-file-lines', onClick: () => setTimeout(reportOpen, 40) }, { label: 'Listo', kind: 'btn-primary' }]
+  });
+}
+function reportOpen(mk) {
+  mk = mk || calKey().slice(0, 7);
+  const [y, m] = mk.split('-').map(Number);
+  const last = Math.min(new Date(y, m, 0).getDate(), mk === calKey().slice(0, 7) ? new Date().getDate() : 31);
+  const days = []; for (let d = 1; d <= last; d++) days.push(`${mk}-${pad2(d)}`);
+  const r = pilCompute(days);
+  const ok = PILLARS.filter(p => r[p.k] != null && r[p.k] >= 60);
+  const measured = PILLARS.filter(p => r[p.k] != null);
+  const pass = measured.length && ok.length >= Math.ceil(measured.length * 0.6);
+  const ex = state.study && state.study.exams && state.study.exams[mk];
+  const abonos = state.finance.history.filter(h => h.kind === 'abono' && monthKey(h.ts) === mk).reduce((a, h) => a + h.amount, 0);
+  const v = v11X(), feel = v.feel[mk];
+  const fs = v11On('fos') ? fosStats(last) : null;
+  openModal({
+    title: `Quién estoy siendo · ${MESES[m - 1]}`,
+    html: `<div class="report-stamp ${pass ? 'ok' : 'bad'}">${pass ? 'APROBADO' : 'EN PROCESO'}<small>${ok.length} de ${measured.length} pilares sobre 60%</small></div>
+      <div class="report-grid">${PILLARS.map(p => `<div style="--pc:${p.c}"><i class="fa-solid ${p.icon}"></i><b class="num">${r[p.k] == null ? '—' : r[p.k] + '%'}</b><span>${esc(p.name)}</span></div>`).join('')}</div>
+      <div class="st-box space-y-1 text-[13px]">
+        ${abonos ? `<p><i class="fa-solid fa-credit-card ac"></i> Abonaste <b>${clp(abonos)}</b> a tus deudas.</p>` : ''}
+        ${ex ? `<p><i class="fa-solid fa-graduation-cap ac"></i> Examen de Crecer: <b>${ex.score}/${ex.total}</b>.</p>` : ''}
+        ${fs && fs.n ? `<p><i class="fa-solid fa-fire ac"></i> ${plural(fs.n, 'pausa fósforo', 'pausas fósforo')}${fs.top ? `, sobre todo por: ${esc(fs.top)}` : ''}.</p>` : ''}
+        <p><i class="fa-solid fa-arrow-trend-up ac"></i> Tu pilar más fuerte: <b>${esc((measured.slice().sort((a, b) => r[b.k] - r[a.k])[0] || {}).name || '—')}</b>. Para el próximo mes: <b>${esc((measured.slice().sort((a, b) => r[a.k] - r[b.k])[0] || {}).name || '—')}</b>.</p>
+      </div>
+      <p class="eyebrow">¿Cómo lo sentiste?</p>
+      <div class="seg">${['😞', '😕', '😐', '🙂', '😄'].map((e, i) => `<button data-act="reportFeel" data-mk="${mk}" data-val="${i + 1}" aria-pressed="${feel === i + 1}">${e}</button>`).join('')}</div>`,
+    actions: [{ label: 'Listo', kind: 'btn-primary' }]
+  });
+}
+
+/* =========================================================
+   8. CARRUSEL EN HOY (tarjetas del día en una sola fila)
+   ========================================================= */
+function wordCardHTML() {
+  const [w, d, ex] = wordToday(), used = !!v11X().wordDays[calKey()];
+  return `<div class="card v11-slide word-card"><p class="eyebrow"><i class="fa-solid fa-feather ac"></i> Palabra del día</p>
+    <p class="word-big">${esc(w)}</p><p class="text-[13px] text-white">${esc(d)}</p><p class="text-[12.5px] muted italic mt-1">«${esc(ex)}»</p>
+    <button class="btn ${used ? 'btn-mint' : 'btn-ghost'} btn-sm w-full mt-3" data-act="wordUsed">${used ? '<i class="fa-solid fa-check"></i> La usaste hoy' : 'La usé hoy'}</button></div>`;
+}
+function speechCardHTML() {
+  if (parseKey(calKey()).getDay() !== 6) return '';
+  const done = !!v11X().speech[speechWeekKey()];
+  return `<button class="card w-full text-left v11-slide flex items-center gap-3" data-act="speechOpen"><span class="st-ico"><i class="fa-solid fa-microphone-lines"></i></span><span class="flex-1 min-w-0"><span class="eyebrow block">Sábado · reto de habla</span><span class="block text-[14px] text-white font-semibold mt-0.5">${done ? 'Hecho esta semana ✓' : 'Cuenta tu semana en 60 segundos'}</span></span><i class="fa-solid fa-chevron-right dim"></i></button>`;
+}
+function nnCardHTML() {
+  const L = nnToday(); if (!L.length) return '';
+  const d = L.filter(e => e.done).length;
+  return `<div class="card v11-slide nn-card"><div class="flex items-center gap-3"><span class="st-ico"><i class="fa-solid fa-lock"></i></span><div class="flex-1 min-w-0"><p class="eyebrow">No negociables de hoy</p><p class="text-[14px] text-white font-semibold mt-0.5">${d === L.length ? '¡Todos hechos! 🔥' : `${d} de ${L.length} hechos`}</p></div></div>
+    <div class="space-y-1 mt-2">${L.map(e => `<button class="nn-li ${e.done ? 'done' : ''}" data-act="dayItem" data-key="${esc(e.key)}"><i class="fa-solid ${e.done ? 'fa-circle-check' : 'fa-circle'}"></i><span class="truncate">${esc(e.title)}</span>${e.start != null ? `<span class="num dim">${minToHHMM(e.start)}</span>` : ''}</button>`).join('')}</div></div>`;
+}
+function v11Deck() {
+  const top = $('#hoyTop'); if (!top) return;
+  ['#rsHost', '#stHost'].forEach(sel => { const h = $(sel); if (h) h.remove(); });
+  const html = [rsCardHTML(), typeof stCardHTML === 'function' ? stCardHTML() : '', nnCardHTML(), v11On('persona') ? personaCardHTML() : '', v11On('palabra') ? wordCardHTML() : '', v11On('palabra') ? speechCardHTML() : ''].filter(Boolean).join('');
+  const tmp = document.createElement('div'); tmp.innerHTML = html;
+  const mine = Array.from(tmp.children);
+  /* Libretas pendientes: también al carrusel */
+  const nb = $('#notebooksCard');
+  if (nb && nb.innerHTML.trim()) { const c = document.createElement('div'); c.className = 'v11-slide nb-slide'; c.innerHTML = nb.innerHTML; mine.push(c); }
+  top.querySelectorAll('[data-v11]').forEach(el => el.remove());
+  const first = top.firstChild;
+  mine.forEach(el => { el.dataset.v11 = '1'; top.insertBefore(el, first); });
+  const slides = Array.from(top.children).filter(el => el.offsetParent !== null || el.innerHTML.trim());
+  top.classList.toggle('v11-deck', slides.length > 1);
+  let dots = $('#v11Dots');
+  if (slides.length > 1) {
+    if (!dots) { dots = document.createElement('div'); dots.id = 'v11Dots'; dots.className = 'v11-dots'; top.after(dots); }
+    dots.innerHTML = slides.map((_, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('');
+    if (!top.dataset.dotsBound) {
+      top.dataset.dotsBound = '1';
+      top.addEventListener('scroll', () => { const d = $('#v11Dots'); if (!d) return; const i = Math.round(top.scrollLeft / Math.max(1, top.clientWidth * 0.86)); Array.from(d.children).forEach((x, j) => x.classList.toggle('on', j === i)); }, { passive: true });
+    }
+    if (top.dataset.n !== String(slides.length)) { top.scrollLeft = 0; top.dataset.n = String(slides.length); }
+    else { const i = Math.round(top.scrollLeft / Math.max(1, top.clientWidth * 0.86)); Array.from(dots.children).forEach((x, j) => x.classList.toggle('on', j === i)); }
+  } else if (dots) dots.remove();
+}
+
+/* Las tarjetas de Rescate y Crecer ahora viven en el carrusel */
+rsPaintHoy = function () { const h = $('#rsHost'); if (h) h.remove(); };
+stPaintHoy = function () { const h = $('#stHost'); if (h) h.remove(); };
+const _v11RenderHoyTop = renderHoyTop;
+renderHoyTop = function () { _v11RenderHoyTop(); try { if (state && ui.tab === 'hoy') v11Deck(); } catch (e) { if (typeof errPush === 'function') errPush('deck: ' + e.message); } };
+
+/* ---------- Accesos rápidos: una fila compacta ---------- */
+renderHoyQuick = function () {
+  const box = $('#hoyQuick'); if (!box) return;
+  const list = [['quickExpense', 'fa-receipt', 'Gasto', '127, 168, 110'], ['quickPay', 'fa-credit-card', 'Abono', '127, 168, 110'], ['checkin', 'fa-heart-pulse', 'Me siento', '217, 184, 106'], ['paralysis', 'fa-person-walking-arrow-right', 'Arrancar', '233, 180, 99'], ['pauseDay', isPaused() ? 'fa-play' : 'fa-mug-saucer', isPaused() ? 'Volver' : 'Pausa', '156, 195, 221']];
+  if (v11On('fos')) list.splice(3, 0, ['fosOpen', 'fa-fire', 'Fósforo', '232, 121, 98']);
+  box.innerHTML = `<div class="quick-strip">${list.map(([a, ic, n, rgb]) => `<button class="qs" data-act="${a}" style="--qc:${rgb}"><i class="fa-solid ${ic}"></i><span>${n}</span></button>`).join('')}</div>`;
+};
+const _v11QuickMenu = openQuickMenu;
+openQuickMenu = function () {
+  _v11QuickMenu();
+  const grid = document.querySelector('#modalRoot .modal-body .grid');
+  if (!grid) return;
+  const add = [['decide', 'fa-wand-magic-sparkles', 'Decide por mí', 'Cuando no sabes qué hacer']];
+  if (v11On('fos')) add.unshift(['fosOpen', 'fa-fire', 'Pausa fósforo', 'Cuando te enciendes']);
+  grid.insertAdjacentHTML('beforeend', add.map(([a, ic, t, s]) => `<button class="env !p-3 text-left" data-act="${a}"><i class="fa-solid ${ic} ac text-[18px]"></i><span class="block font-display font-bold text-[13.5px] text-white mt-1.5">${t}</span><span class="block text-[11px] muted">${s}</span></button>`).join(''));
+};
+
+/* =========================================================
+   9. AJUSTES → FUNCIONES (todo lo nuevo, apagado hasta que lo enciendas)
+   ========================================================= */
+function fnRow(act, icon, name, desc, on, extra) {
+  return `<div class="fn-row"><span class="fn-ic"><i class="fa-solid ${icon}"></i></span><div class="flex-1 min-w-0"><p class="text-[14px] font-semibold text-white">${name}</p><p class="text-[12px] muted leading-snug">${desc}</p>${on && extra ? `<div class="mt-2 space-y-2">${extra}</div>` : ''}</div><button class="switch flex-none" role="switch" data-act="${act}" aria-checked="${!!on}" aria-label="${esc(name.replace(/<[^>]+>/g, ''))}"></button></div>`;
+}
+rsSettingsHTML = function () {
+  const r = rsX(), a = r.active, v = v11X(), s = stX(), g = gcX(), ai = aiCfg();
+  const t = monthTheme();
+  const wr = wrList();
+  return `<div class="card space-y-1" id="fnCard">
+    <h2 class="eyebrow flex items-center gap-2 mb-2"><i class="fa-solid fa-toggle-on ac"></i> Funciones</h2>
+    <p class="text-[12px] muted -mt-1 mb-2">Todo viene apagado. Enciende solo lo que quieras usar.</p>
+    ${fnRow('rsWatch', 'fa-life-ring', 'Modo Rescate', 'Vigila tus secciones y te ofrece un plan si algo se complica.', r.watch || !!a, a ? `<p class="text-[12.5px] rs-note"><i class="fa-solid fa-lock"></i> Activo: «${esc(RS_GOALS[a.goal].title)}», ${rsProgress(a)}%. Se apaga solo al cumplir la meta.</p>` : `<button class="btn btn-ghost btn-sm w-full" data-act="rsOffer"><i class="fa-solid fa-magnifying-glass-chart"></i> Revisar ahora</button>`)}
+    ${fnRow('stToggle', 'fa-seedling', 'Crecer', `${s.mins} min de estudio de lunes a sábado, con examen a fin de mes.`, s.on, `<div class="seg">${[['09:30', 'Mañana'], ['15:30', 'Pausa'], ['23:30', 'Noche']].map(([x, n]) => `<button data-act="stAt" data-val="${x}" aria-pressed="${s.at === x}">${n} · ${x}</button>`).join('')}</div>`)}
+    ${fnRow('v11Persona', 'fa-chess-king', 'Mi persona', 'Tus 7 pilares con porcentaje semanal y el reporte «Quién estoy siendo».', v.persona)}
+    ${fnRow('v11Nn', 'fa-lock', 'No negociables', 'Marca tareas como obligatorias: no se saltan y se mueven solo una vez.', v.nn, `<p class="text-[12px] dim">Para marcar una: toca la tarea en tu línea de hoy → «Marcar como no negociable».</p>`)}
+    ${fnRow('v11Pres', 'fa-user-tie', 'Presencia antes de salir', 'Lista de 60 segundos al tocar «Salir de casa».', v.pres)}
+    ${fnRow('v11Fos', 'fa-fire', 'Pausa fósforo', 'Botón para cuando te enciendes: respirar, nombrar y responder después.', v.fos)}
+    ${fnRow('v11Palabra', 'fa-feather', 'Palabra del día y reto de habla', 'Una palabra nueva cada día y un reto de 60 segundos los sábados.', v.palabra)}
+    ${fnRow('mtToggle', 'fa-palette', 'Tema del mes', `Colores que cambian cada mes. Este mes: ${esc(t.name)}.`, !!state.look.monthly)}
+    ${fnRow('v11Gcal', 'fa-calendar-check', 'Google Calendar', 'Tu horario y tareas aparecen solos en tu Google Calendar, sin duplicar.', v.gcal, `<div class="grid grid-cols-2 gap-2"><button class="btn btn-ghost btn-sm" data-act="gcGuide"><i class="fa-solid fa-book"></i> Cómo configurar</button><button class="btn btn-primary btn-sm" data-act="gcSync"><i class="fa-solid fa-rotate"></i> Sincronizar ahora</button></div>${g.last ? `<p class="text-[11.5px] dim">Última vez: ${esc(shortDate(g.last))} · ${Object.keys(g.map).length} eventos</p>` : ''}`)}
+    <div class="fn-row"><span class="fn-ic"><i class="fa-solid fa-microchip"></i></span><div class="flex-1 min-w-0"><p class="text-[14px] font-semibold text-white">IA de Prisma</p><p class="text-[12px] muted">${ai.prov ? `Conectada: ${esc(AI_PROV[ai.prov].name)}` : 'Sin conectar. Prisma funciona igual sin IA.'}</p><div class="grid grid-cols-2 gap-2 mt-2"><button class="btn btn-ghost btn-sm" data-act="aiCfg"><i class="fa-solid fa-plug"></i> ${ai.prov ? 'Cambiar' : 'Conectar'}</button><button class="btn btn-ghost btn-sm" data-act="aiDiag"><i class="fa-solid fa-stethoscope"></i> Probar conexión</button></div></div></div>
+  </div>
+  <div class="card space-y-3" id="wrSettings">
+    <h2 class="eyebrow flex items-center gap-2"><i class="fa-solid fa-briefcase ac"></i> Recordatorios del trabajo</h2>
+    <p class="text-[12px] muted -mt-1">Se pegan a tus turnos: aparecen en tu día y te avisan.</p>
+    ${wr.map(x => `<div class="flex items-center gap-3"><div class="flex-1 min-w-0"><p class="text-[14px] text-white truncate">${esc(x.text)}</p><p class="text-[11.5px] muted">${esc(wrLabel(x))}</p></div><button class="icon-btn" data-act="wrDel" data-id="${esc(x.id)}" aria-label="Borrar"><i class="fa-solid fa-trash-can"></i></button></div>`).join('')}
+    <button class="btn btn-ghost btn-sm w-full" data-act="wrAdd"><i class="fa-solid fa-plus"></i> Agregar recordatorio</button>
+  </div>`;
+};
+
+/* ---------- Ganchos ---------- */
+const _v11V10After = v10After;
+v10After = function () {
+  _v11V10After();
+  try {
+    if (!state) return;
+    v11X();
+    document.body.classList.add('v11');
+  } catch (e) { if (typeof errPush === 'function') errPush('v11: ' + e.message); }
+};
+/* Animación suave al cambiar de pestaña */
+const _v11SetTab = setTab;
+setTab = function (t, ...rest) {
+  const r = _v11SetTab(t, ...rest);
+  try { const v = document.querySelector(`[data-view="${t}"]`); if (v && !document.documentElement.dataset.motion?.includes('off')) { v.classList.remove('v11-in'); void v.offsetWidth; v.classList.add('v11-in'); } } catch (e) { /* nada */ }
+  return r;
+};
+
+/* ---------- Parche para encender funciones ---------- */
+if (typeof PATCH_HANDLERS === 'object') {
+  PATCH_HANDLERS.FUNCIONES = function (s, p) {
+    const d = p.datos || {};
+    s.v11 = Object.assign({}, s.v11 || {});
+    const map = { miPersona: 'persona', noNegociables: 'nn', presencia: 'pres', fosforo: 'fos', palabraDelDia: 'palabra', googleCalendar: 'gcal' };
+    const on = [];
+    Object.keys(map).forEach(k => { if (d[k] !== undefined) { s.v11[map[k]] = !!d[k]; if (d[k]) on.push(k); } });
+    return `Funciones encendidas: ${on.join(', ') || 'ninguna'}.`;
+  };
+}
+
+const v11Toggle = k => () => { const v = v11X(); v[k] = !v[k]; save(); renderAll(); toast(v[k] ? 'Encendido ✓' : 'Apagado.', 'ok'); };
+Object.assign(V5_ACTIONS, {
+  v11Persona: v11Toggle('persona'), v11Nn: v11Toggle('nn'), v11Pres: v11Toggle('pres'), v11Fos: v11Toggle('fos'), v11Palabra: v11Toggle('palabra'),
+  v11Gcal: () => { const v = v11X(); v.gcal = !v.gcal; save(); renderAll(); if (v.gcal && !gcX().last) setTimeout(gcGuide, 200); },
+  gcGuide: () => gcGuide(), gcSync: () => gcSync(),
+  aiDiag: () => aiDiagnose(),
+  nnToggle: el => { const e = dayPlan().find(x => x.key === el.dataset.key); if (!e) return; const v = v11X(), s = nnSig(e); if (v.nnList.includes(s)) v.nnList = v.nnList.filter(x => x !== s); else v.nnList.push(s); save(); closeModal(); renderAll(); toast(v.nnList.includes(s) ? `🔒 «${e.title}» es no negociable` : 'Ya no es no negociable.', 'ok'); },
+  fosOpen: () => { closeModal(); setTimeout(fosOpen, 40); },
+  personaOpen: () => personaOpen(),
+  reportFeel: el => { v11X().feel[el.dataset.mk] = Number(el.dataset.val); save(); $$('[data-act="reportFeel"]').forEach(b => b.setAttribute('aria-pressed', String(b === el))); },
+  wordUsed: () => { const v = v11X(), k = calKey(); if (v.wordDays[k]) return; v.wordDays[k] = wordToday()[0]; reward(8, 1); save(); renderAll(); toast(`«${wordToday()[0]}» usada ✓`, 'ok'); },
+  speechOpen: () => speechOpen(),
+  looseToggle: () => { ui.showLoose = !ui.showLoose; renderHoyLine(); }
 });
 
 /* =========================================================
