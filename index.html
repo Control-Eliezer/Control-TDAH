@@ -2072,7 +2072,8 @@ html.theme-light .nm-title, html.theme-light .nm-time span, html.theme-light .no
 html.theme-light .pr-me { background: #efe6da; color: var(--fg); } html.theme-light .pr-bot { background: #fff; color: var(--fg); } html.theme-light .pr-input { background: #fff; } html.theme-light .pr-input input { color: var(--fg); }
 .pr-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; } .pr-chips::-webkit-scrollbar { display: none; } .pr-chips .chip-btn { flex: none; white-space: nowrap; }
 /* Sin zoom con los dedos ni con doble toque */
-html, body { touch-action: pan-y; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: hidden; overscroll-behavior-x: none; max-width: 100%; }
+html, body { touch-action: pan-y; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overscroll-behavior-x: none; max-width: 100%; }
+body { overflow-x: clip; }
 #main, #view-hoy, .app-header { overflow-x: clip; }
 button, a, input, select, textarea, [data-act] { touch-action: manipulation; }
 .lad-amt { font-size: 11px !important; white-space: nowrap; }
@@ -2515,7 +2516,7 @@ button, a, input, select, textarea, [data-act] { touch-action: manipulation; }
 /* =========================================================
    CONFIGURACIÓN
    ========================================================= */
-const APP_VERSION = '11.0.0';
+const APP_VERSION = '11.0.1';
 /* Huella (SHA-256) del correo del dueño: solo esa cuenta ve el Modo creador. No guarda el correo en texto. */
 const OWNER_HASH = '47d538ce808d885cef7fcfd5718ccc10ad89582a4302e3abaa40002f40ed3065';
 const EXT_KEY = 'centro_tdah_ext';

@@ -2,7 +2,7 @@
    - La app (index.html) se pide primero a la red para recibir actualizaciones, y usa la copia guardada si no hay internet.
    - Las librerías (Tailwind, íconos, fuentes, confeti) se guardan la primera vez y luego cargan desde el teléfono.
    Para publicar una versión nueva, cambia VERSION. */
-const VERSION = 'control-v11.0.0';
+const VERSION = 'control-v11.0.1';
 const SHELL_CACHE = `${VERSION}-shell`;
 const CDN_CACHE = `${VERSION}-cdn`;
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './badge-96.png'];
