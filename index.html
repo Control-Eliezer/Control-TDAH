@@ -2516,7 +2516,7 @@ button, a, input, select, textarea, [data-act] { touch-action: manipulation; }
 /* =========================================================
    CONFIGURACIÓN
    ========================================================= */
-const APP_VERSION = '11.0.1';
+const APP_VERSION = '11.1.1';
 /* Huella (SHA-256) del correo del dueño: solo esa cuenta ve el Modo creador. No guarda el correo en texto. */
 const OWNER_HASH = '47d538ce808d885cef7fcfd5718ccc10ad89582a4302e3abaa40002f40ed3065';
 const EXT_KEY = 'centro_tdah_ext';
@@ -8027,7 +8027,7 @@ function dayPlanRaw(k = calKey()) {
   const zone = secOn('agenda.zonas') ? zoneOf(k) : '';
   const zc = typeof zoneCarryFor === 'function' && secOn('agenda.zonas') ? zoneCarryFor(k) : null;
   if (zc) add({ key: 'zcarry', kind: 'zcarry', id: 'zcarry', title: `Zona pendiente: ${zc.zone}`, sub: `quedó del ${WEEKDAYS[parseKey(zc.from).getDay()].toLowerCase()}`, start: null, done: !!ad.zcarry, checkable: true, xp: 15, sec: 'casa', dur: 20 });
-  if (zone) add({ key: 'zona', kind: 'zona', id: 'zona', title: `Zona del día: ${zone}`, sub: '20 minutos, sin perfeccionismo', start: null, done: !!ad.zona, checkable: true, xp: 15, sec: 'casa', dur: 20 });
+  if (zone) add({ key: 'zona', kind: 'zona', id: 'zona', title: `Zona del día: ${zone}`, sub: state.zoneAt ? '15 minutos enfocados, sin perfeccionismo' : '20 minutos, sin perfeccionismo', start: state.zoneAt && isFinite(hhmmToMin(state.zoneAt)) ? dayMin(hhmmToMin(state.zoneAt)) : null, done: !!ad.zona, checkable: true, xp: 15, sec: 'casa', dur: state.zoneAt ? 15 : 20 });
   /* Misiones: las de batería verde son las opcionales */
   const lvl = state.energyDay === dayKey() ? state.energy : 'yellow';
   state.missions.filter(m => !m.days.length || m.days.includes(wd)).forEach(m => {
@@ -15389,6 +15389,7 @@ const ST_LESSONS = [
   { id: 'h2', t: 'casa', title: 'Cuando se corta la luz en una parte de la casa', pts: ['Ve al <b>tablero eléctrico</b>: la caja con interruptores (los «automáticos»).', 'Busca el que está <b>abajo</b> o en otra posición que los demás.', 'Desenchufa lo que estabas usando y <b>súbelo</b>.', 'Si vuelve a saltar, <b>no lo fuerces</b>: hay un aparato o un cable con falla. Desenchufa todo y prueba uno por uno, o llama a un electricista.'], hoy: 'Encuentra el tablero de tu casa y mira qué dice cada automático.', mas: 'El <b>diferencial</b> es el que tiene un botón de prueba «T». Te protege de descargas. Apriétalo una vez al mes: debe saltar.', q: [{ q: 'Si el automático vuelve a saltar apenas lo subes…', o: ['Lo subes con más fuerza', 'Hay una falla: no lo fuerces', 'Lo dejas subido con cinta'], a: 1 }, { q: '¿Para qué sirve el diferencial?', o: ['Para protegerte de descargas', 'Para ahorrar luz', 'Para encender las luces'], a: 0 }] },
   { id: 'h3', t: 'casa', title: 'El WC que no para de correr agua', pts: ['El problema casi siempre está en el <b>estanque</b>, la caja de atrás.', 'Causa 1: el <b>flotador</b> está muy alto y el agua se va por el rebalse. Bájalo un poco.', 'Causa 2: la <b>goma</b> del fondo está gastada y deja pasar agua. Cambiarla es barato y fácil.', 'Prueba: echa unas gotas de colorante en el estanque. Si en 15 minutos aparece color en la taza sin tirar la cadena, la goma filtra.'], hoy: 'Abre la tapa del estanque y encuentra el flotador y la goma.', mas: 'Antes de cualquier arreglo, cierra la <b>llave de paso</b>: la pequeña llave en la pared, detrás del WC.', q: [{ q: '¿Qué haces primero antes de arreglar el WC?', o: ['Tirar la cadena', 'Cerrar la llave de paso', 'Llamar al dueño'], a: 1 }, { q: 'Si aparece colorante en la taza sin tirar la cadena…', o: ['La goma filtra', 'Todo está bien', 'Falta agua'], a: 0 }] },
   { id: 'h4', t: 'casa', title: 'Limpiar como profesional', pts: ['<b>De arriba hacia abajo:</b> primero repisas, al final el piso. El polvo cae.', '<b>De seco a húmedo:</b> primero barrer o sacudir, después trapear.', '<b>Deja actuar el producto</b> 2 a 5 minutos antes de pasar el paño. Así limpia de verdad.', 'Ropa: lee la etiqueta, separa blancos y colores, y usa agua fría. Cuida la ropa y ahorra luz.'], hoy: 'Limpia una sola superficie siguiendo las reglas: arriba a abajo, seco a húmedo.', mas: 'En el baño, termina en la puerta para no pisar lo limpio.', q: [{ q: '¿En qué orden se limpia?', o: ['Piso primero, repisas después', 'De arriba hacia abajo', 'Da lo mismo'], a: 1 }, { q: '¿Qué va primero?', o: ['Trapear', 'Barrer', 'Encerar'], a: 1 }] },
+  { id: 'h5', t: 'casa', title: 'Cuidar tus zapatos (limpios y sin olor)', pts: ['<b>Rota tus pares:</b> un zapato necesita unas 24 horas para secarse del sudor. Usar el mismo todos los días es la causa número uno del mal olor.', '<b>Contra el olor:</b> una cucharada de bicarbonato dentro de cada zapato toda la noche. En la mañana lo sacudes.', '<b>Limpieza:</b> paño húmedo con un poco de jabón neutro por fuera y la suela con un cepillo viejo. Los de cuero, nunca a la lavadora.', '<b>Secado:</b> siempre a la sombra, con papel de diario adentro. Nunca al sol ni cerca de la estufa: se deforman y se agrietan.'], hoy: 'Esta noche pon bicarbonato en los zapatos que más usas.', mas: 'Los calcetines de algodón limpios cada día y las plantillas lavables hacen la mitad del trabajo contra el olor.', q: [{ q: '¿Por qué conviene rotar los zapatos?', o: ['Para que se gasten parejo', 'Para que se sequen del sudor', 'Por estilo'], a: 1 }, { q: '¿Dónde se secan los zapatos?', o: ['Al sol', 'A la sombra, con papel adentro', 'Junto a la estufa'], a: 1 }] },
   /* ---------- Dinero y vida práctica ---------- */
   { id: 'd1', t: 'dinero', title: 'El fondo de emergencia', pts: ['Es plata <b>solo para imprevistos</b>: un remedio, una reparación, una semana sin trabajo.', 'Primera meta: un monto pequeño, por ejemplo <b>50 mil</b>.', 'Después: un mes de gastos. Más adelante, tres meses.', 'Guárdalo <b>separado</b> de la plata del día a día, para no tocarlo.'], hoy: 'Decide dónde vas a guardar tu fondo de emergencia.', mas: 'Sin fondo, cada imprevisto se vuelve deuda. Con fondo, cada imprevisto es solo un mal día.', q: [{ q: '¿Para qué es el fondo de emergencia?', o: ['Para salir el fin de semana', 'Solo para imprevistos', 'Para comprar ropa'], a: 1 }, { q: '¿Dónde conviene guardarlo?', o: ['Separado de la plata diaria', 'En la billetera', 'Junto al sueldo'], a: 0 }] },
   { id: 'd2', t: 'dinero', title: 'Cómo funcionan las deudas', pts: ['El <b>interés</b> es lo que pagas por usar plata prestada.', 'Pagar solo el <b>mínimo</b> de una tarjeta alarga la deuda por años y terminas pagando mucho más.', '<b>Bola de nieve:</b> pagas primero la deuda más chica. Te motiva ver una deuda cerrada.', '<b>Avalancha:</b> pagas primero la de mayor interés. Así ahorras más plata.'], hoy: 'Anota qué interés cobra cada una de tus deudas.', mas: 'En ambos métodos pagas el mínimo en todas y lo extra va a una sola. Cuando la cierras, esa cuota pasa a la siguiente.', q: [{ q: '¿Qué pasa si pagas solo el mínimo?', o: ['La deuda se cierra rápido', 'Pagas mucho más interés y tardas más', 'No pasa nada'], a: 1 }, { q: 'El método «bola de nieve» paga primero…', o: ['La deuda más chica', 'La de mayor interés', 'La más antigua'], a: 0 }] },
@@ -16375,6 +16376,44 @@ Object.assign(V5_ACTIONS, {
   speechOpen: () => speechOpen(),
   looseToggle: () => { ui.showLoose = !ui.showLoose; renderHoyLine(); }
 });
+
+/* =========================================================
+   v11.1 · parches para empezar de cero sin perder lo demás
+   ========================================================= */
+if (typeof PATCH_HANDLERS === 'object') {
+  PATCH_HANDLERS.REINICIAR = function (s, p) {
+    const d = p.datos || {};
+    const done = [];
+    if (d.misiones) { s.missions = []; done.push('misiones'); }
+    if (d.rutinas) { s.routines = []; done.push('bloques de rutina'); }
+    if (d.recurrentes) { s.recurrents = []; done.push('limpiezas que se repiten'); }
+    if (d.cuidadosMascotas) { s.pets.care = []; done.push('cuidados de mascotas'); }
+    if (d.deudas) { s.finance.debts = []; done.push('deudas'); }
+    if (d.recordatoriosTrabajo) { s.workRem = []; done.push('recordatorios del trabajo'); }
+    if (!done.length) throw new Error('REINICIAR necesita decir qué borrar, por ejemplo {"rutinas": true}.');
+    return `Borrado para empezar de cero: ${done.join(', ')}.`;
+  };
+  const _zonas = PATCH_HANDLERS.ZONAS;
+  PATCH_HANDLERS.ZONAS = function (s, p) {
+    const d = p.datos || {};
+    const z = {};
+    Object.keys(d).filter(k => k !== 'hora').forEach(k => { const days = parseDays(k, []); const v = str(d[k], 70); if (v) days.forEach(x => { z[x] = v; }); });
+    if (!Object.keys(z).length) return _zonas(s, p);
+    s.zones = z;
+    if (d.hora !== undefined) s.zoneAt = isFinite(hhmmToMin(d.hora)) ? minToHHMM(hhmmToMin(d.hora)) : null;
+    return `Zonas: ${Object.keys(z).length} días con zona${s.zoneAt ? ` a las ${s.zoneAt}` : ''}.`;
+  };
+  const _comidas = PATCH_HANDLERS.COMIDAS;
+  PATCH_HANDLERS.COMIDAS = function (s, p) {
+    const msg = _comidas(s, p);
+    const h = (p.datos || {}).horas;
+    if (h && typeof h === 'object') {
+      s.custom.mealTimes = Object.assign({}, s.custom.mealTimes || {});
+      Object.keys(h).forEach(k => { if (MEAL_NAMES[k] && isFinite(hhmmToMin(h[k]))) s.custom.mealTimes[k] = minToHHMM(hhmmToMin(h[k])); });
+    }
+    return msg;
+  };
+}
 
 /* =========================================================
    CUENTA GOOGLE Y SINCRONIZACIÓN (Firebase Auth + Firestore)
